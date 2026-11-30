@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { codeUsesMatplotlib, codeUsesPlotly, codeUsesPygame, codeUsesSeaborn, codeUsesTurtle, codeUsesTurtleKeyboard, detectPlottingLibs } from './codeAnalysis'
-import { importsAnyOf } from './importGraph'
+import { blankStringsAndComments, importsAnyOf } from './importGraph'
 import { codeUsesP5, codeUsesTkinter, detectTurtle } from './tkinter'
 
 // Every library a run has to prepare for is decided by reading the source
@@ -34,6 +34,13 @@ const importForms = (name: string, attr = 'x'): string[] => [
 
 const notImports = (name: string): string[] => [
   `# import ${name}`,
+  `x = 1  # note: import ${name}`,
+  `print("Step 2: import ${name}")`,
+  `print('Step 2: import ${name}')`,
+  `print(f"Step 2: import ${name}")`,
+  `"""\nimport ${name}\n"""`,
+  `'''Example:\n    import ${name}\n'''`,
+  `s = "a \\" ; import ${name}"`,
   `print("${name}")`,
   `${name}_speed = 3`,
   `import ${name}s`,
@@ -42,6 +49,23 @@ const notImports = (name: string): string[] => [
   `from .${name} import x`,
   `from my${name} import x`,
 ]
+
+describe('blankStringsAndComments', () => {
+  it('reduces each string to "" and drops comments, keeping the lines', () => {
+    expect(blankStringsAndComments('x = "a: import t"  # c\ny = 1')).toBe('x = ""  \ny = 1')
+    expect(blankStringsAndComments(`s = r'\\'' + b"q" + f'{x}'`)).toBe(`s = r"" + b"" + f""`)
+    expect(blankStringsAndComments('"""doc\nmore"""\nimport turtle')).toBe('""\n\nimport turtle')
+    expect(blankStringsAndComments('a = "it\'s # not a comment"; b = 2')).toBe('a = ""; b = 2')
+  })
+  it('ends an unclosed one-quote string at its line, and a triple-quoted one at the end', () => {
+    expect(blankStringsAndComments('x = "open\nimport turtle')).toBe('x = ""\nimport turtle')
+    expect(blankStringsAndComments('x = """open\nimport turtle')).toBe('x = ""\n')
+  })
+  it('still finds code after a multi-line string', () => {
+    expect(importsAnyOf('x = """a\nb"""; import turtle', ['turtle'])).toBe(true)
+    expect(importsAnyOf('"""Draws a square."""\nimport turtle', ['turtle'])).toBe(true)
+  })
+})
 
 describe('importsAnyOf', () => {
   it('finds a submodule import by its package', () => {

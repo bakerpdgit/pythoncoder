@@ -75,13 +75,69 @@ export function findImports(source: string): ImportRef[] {
  * matplotlib, seaborn, plotly) is decided through this one scanner. Each used
  * to have its own line-start regex, and most of them missed the comma form, so
  * `import random, turtle` started a run with no turtle at all.
+ *
+ * Strings and comments are blanked first (`blankStringsAndComments`), so
+ * `print("Step 2: import turtle")` is not a turtle program. The import graph
+ * keeps reading them: there a missed module breaks the run, while here a
+ * false match gives a program a library — and a window — it never asked for.
  */
 export function importsAnyOf(source: string, packages: readonly string[]): boolean {
   const wanted = new Set(packages)
   // A BOM or non-breaking spaces pasted from a web page or a document must
   // not hide the statement.
-  const text = (source || '').replace(/^﻿/, '').replace(/[   ]/g, ' ')
+  const text = blankStringsAndComments(
+    (source || '').replace(/^﻿/, '').replace(/[   ]/g, ' ').replace(/\r\n?/g, '\n'),
+  )
   return findImports(text).some(ref => ref.level === 0 && wanted.has(ref.module.split('.')[0]))
+}
+
+/**
+ * The source with every string literal reduced to `""` and every comment
+ * removed, line breaks kept. Python's own rules: `'`, `"`, `'''` and `"""`,
+ * any prefix (`r`, `b`, `f`, `rb`…), a backslash escaping the next character
+ * (raw strings included, as the tokenizer does), a one-quote string ending at
+ * an unescaped line break. A string left open runs to the end, so an
+ * unfinished program never makes the rest of itself look like code.
+ */
+export function blankStringsAndComments(source: string): string {
+  let out = ''
+  let i = 0
+  const n = source.length
+  while (i < n) {
+    const ch = source[i]
+    if (ch === '#') {
+      while (i < n && source[i] !== '\n') i++
+      continue
+    }
+    if (ch !== '"' && ch !== "'") {
+      out += ch
+      i++
+      continue
+    }
+    const triple = source.startsWith(ch.repeat(3), i)
+    const quote = triple ? ch.repeat(3) : ch
+    let newlines = 0
+    i += quote.length
+    while (i < n) {
+      if (source[i] === '\\') {
+        if (source[i + 1] === '\n') newlines++
+        i += 2
+        continue
+      }
+      if (source.startsWith(quote, i)) {
+        i += quote.length
+        break
+      }
+      if (source[i] === '\n') {
+        if (!triple) break
+        newlines++
+      }
+      i++
+    }
+    // Keep the line count, so whatever follows stays on its own line.
+    out += '""' + '\n'.repeat(newlines)
+  }
+  return out
 }
 
 const normalisePath = (path: string): string => {
