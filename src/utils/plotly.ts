@@ -13,9 +13,6 @@
 // plotly is not one of Pyodide's built-in packages, so it is installed with
 // micropip at the start of a run that needs it (see `micropipInstallCode`).
 
-/** A `.py` source that pulls in plotly at all. */
-export const PLOTLY_IMPORT_REGEX = /^\s*(?:import\s+plotly|from\s+plotly\b)/m
-
 /**
  * Installed before the student's code so `fig.show()` has somewhere to go.
  *

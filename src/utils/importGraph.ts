@@ -63,6 +63,27 @@ export function findImports(source: string): ImportRef[] {
   return refs
 }
 
+/**
+ * Whether a source imports any of `packages` (top-level names: `turtle`,
+ * `matplotlib`) in any form Python accepts — `import random, turtle`,
+ * `import os; import turtle`, `if fancy: import turtle`, `import turtle as t`,
+ * `from turtle import *`, `import matplotlib.pyplot as plt`, a backslash
+ * continuation. Relative imports never count: `from . import turtle` is the
+ * program's own module.
+ *
+ * Every library a run must prepare for (turtle, tkinter, p5, pygame,
+ * matplotlib, seaborn, plotly) is decided through this one scanner. Each used
+ * to have its own line-start regex, and most of them missed the comma form, so
+ * `import random, turtle` started a run with no turtle at all.
+ */
+export function importsAnyOf(source: string, packages: readonly string[]): boolean {
+  const wanted = new Set(packages)
+  // A BOM or non-breaking spaces pasted from a web page or a document must
+  // not hide the statement.
+  const text = (source || '').replace(/^﻿/, '').replace(/[   ]/g, ' ')
+  return findImports(text).some(ref => ref.level === 0 && wanted.has(ref.module.split('.')[0]))
+}
+
 const normalisePath = (path: string): string => {
   const parts: string[] = []
   for (const part of path.split('/')) {

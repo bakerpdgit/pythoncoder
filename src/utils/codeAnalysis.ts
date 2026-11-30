@@ -1,6 +1,5 @@
-import { PYGAME_IMPORT_REGEX, STDAUD_USAGE_REGEX, STDCTX_USAGE_REGEX, TURTLE_IMPORT_REGEX, TURTLE_KEYBOARD_REGEX } from '../constants'
-import { MATPLOTLIB_IMPORT_REGEX, SEABORN_IMPORT_REGEX } from './matplotlib'
-import { PLOTLY_IMPORT_REGEX } from './plotly'
+import { STDAUD_USAGE_REGEX, STDCTX_USAGE_REGEX, TURTLE_KEYBOARD_REGEX } from '../constants'
+import { importsAnyOf } from './importGraph'
 import type {
   StructureModel,
   FunctionDef,
@@ -21,16 +20,18 @@ export const cleanCodeText = (text: string): string =>
     .replace(/\r/g, '\n')
     .replace(/ /g, ' ')
 
+// Library detection goes through `importsAnyOf`, which reads every form of
+// import statement (`import random, turtle` included), never a regex of its own.
 export const codeUsesPygame = (source: string): boolean =>
-  PYGAME_IMPORT_REGEX.test(cleanCodeText(source))
+  importsAnyOf(cleanCodeText(source), ['pygame'])
 
 export const codeUsesTurtle = (source: string): boolean =>
-  TURTLE_IMPORT_REGEX.test(cleanCodeText(source))
+  importsAnyOf(cleanCodeText(source), ['turtle'])
 
 /** Turtle code that registers key handlers, which only the canvas renderer runs. */
 export const codeUsesTurtleKeyboard = (source: string): boolean => {
   const cleaned = cleanCodeText(source)
-  return TURTLE_IMPORT_REGEX.test(cleaned) && TURTLE_KEYBOARD_REGEX.test(cleaned)
+  return importsAnyOf(cleaned, ['turtle']) && TURTLE_KEYBOARD_REGEX.test(cleaned)
 }
 
 export const codeUsesStdctx = (source: string): boolean =>
@@ -78,14 +79,17 @@ export const detectSpongeLibs = (
   return { usesStdctx, usesStdaud }
 }
 
+const MATPLOTLIB_PACKAGES = ['matplotlib', 'pylab', 'mpl_toolkits'] as const
+
+// pylab and mpl_toolkits are matplotlib's too, and need its Agg backend as much.
 export const codeUsesMatplotlib = (source: string): boolean =>
-  MATPLOTLIB_IMPORT_REGEX.test(cleanCodeText(source))
+  importsAnyOf(cleanCodeText(source), MATPLOTLIB_PACKAGES)
 
 export const codeUsesPlotly = (source: string): boolean =>
-  PLOTLY_IMPORT_REGEX.test(cleanCodeText(source))
+  importsAnyOf(cleanCodeText(source), ['plotly'])
 
 export const codeUsesSeaborn = (source: string): boolean =>
-  SEABORN_IMPORT_REGEX.test(cleanCodeText(source))
+  importsAnyOf(cleanCodeText(source), ['seaborn'])
 
 /** Which plotting libraries a program reaches for, and how they are served. */
 export interface PlottingLibs {

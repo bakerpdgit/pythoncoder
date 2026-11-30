@@ -9,8 +9,6 @@ export const NOTES_STORAGE_KEY = 'aqa_prelim_notes_coder'
 export const PYODIDE_BASE_URL = 'https://cdn.jsdelivr.net/pyodide/v0.29.3/full'
 export const DEFAULT_CODE_FILENAME = 'coder.py'
 
-export const PYGAME_IMPORT_REGEX = /^\s*(?:import\s+pygame\b|from\s+pygame\b)/m
-export const TURTLE_IMPORT_REGEX = /^\s*(?:import\s+turtle\b|from\s+turtle\b)/m
 // Only the canvas turtle renderer can drive key handlers: the SVG renderer's
 // onkey/listen are no-ops with no event loop behind them, so a program built
 // around them draws nothing and exits. Matching any of these routes the program

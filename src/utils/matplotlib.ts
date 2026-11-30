@@ -19,15 +19,10 @@
 // run instead (`MATPLOTLIB_FLUSH_CODE`) — forgetting `show()` is a beginner's
 // mistake, and an empty Display pane teaches them nothing.
 
-/** A `.py` source that pulls in matplotlib at all. */
-export const MATPLOTLIB_IMPORT_REGEX = /^\s*(?:import\s+matplotlib|from\s+matplotlib\b)/m
-
-/**
- * seaborn is a styling and statistics layer over pyplot: it draws through
- * matplotlib, so everything above applies to it unchanged and it needs no
- * bootstrap of its own — only installing, since Pyodide does not ship it.
- */
-export const SEABORN_IMPORT_REGEX = /^\s*(?:import\s+seaborn\b|from\s+seaborn\b)/m
+// seaborn is a styling and statistics layer over pyplot: it draws through
+// matplotlib, so everything above applies to it unchanged and it needs no
+// bootstrap of its own — only installing, since Pyodide does not ship it.
+// (Which programs use either is `codeUsesMatplotlib` / `codeUsesSeaborn`.)
 
 /**
  * Installed before the student's own `import matplotlib.pyplot`, so pyplot is

@@ -15,6 +15,7 @@
 
 import { runProgramPython } from './programExit'
 import { codeUsesTurtle } from './codeAnalysis'
+import { importsAnyOf } from './importGraph'
 import { TKINTER_SHIM_DIR } from './tkinterPaths'
 
 /**
@@ -35,15 +36,14 @@ export async function loadCoderTkFiles({ turtle }: { turtle: boolean }): Promise
 export { TKINTER_SHIM_DIR }
 
 // `import tkinter`, `from tkinter import ttk`, `import tkinter.messagebox as mb`,
-// and Python 2's `import Tkinter`, which the bootstrap aliases.
-export const TKINTER_IMPORT_REGEX = /^\s*(?:import\s+(?:[\w.]+\s*,\s*)*(?:tkinter|Tkinter)\b|from\s+(?:tkinter|Tkinter)\b)/m
+// and Python 2's `import Tkinter`, which the bootstrap aliases — in any form of
+// import statement (`importsAnyOf`).
+const TKINTER_PACKAGES = ['tkinter', 'Tkinter'] as const
 
 // `from p5 import *`, `import p5`, and pyp5js's `from pyp5js import *`.
-export const P5_IMPORT_REGEX = /^\s*(?:import\s+(?:[\w.]+\s*,\s*)*(?:p5|pyp5js)\b|from\s+(?:p5|pyp5js)\b)/m
+const P5_PACKAGES = ['p5', 'pyp5js'] as const
 
-const clean = (s: string) => (s || '').replace(/\r\n?/g, '\n')
-
-export const codeUsesP5 = (source: string): boolean => P5_IMPORT_REGEX.test(clean(source))
+export const codeUsesP5 = (source: string): boolean => importsAnyOf(source, P5_PACKAGES)
 
 /**
  * Whether a source needs Coder's tkinter: it imports tkinter, or p5 — whose
@@ -52,8 +52,7 @@ export const codeUsesP5 = (source: string): boolean => P5_IMPORT_REGEX.test(clea
  * package sent with the run, the Display pane's window surface.
  */
 export const codeUsesTkinter = (source: string): boolean => {
-  const text = clean(source)
-  return TKINTER_IMPORT_REGEX.test(text) || P5_IMPORT_REGEX.test(text)
+  return importsAnyOf(source, [...TKINTER_PACKAGES, ...P5_PACKAGES])
 }
 
 /**
