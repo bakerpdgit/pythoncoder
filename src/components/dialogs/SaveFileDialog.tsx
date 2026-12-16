@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { listChildren, createEntry, getEntryByPath } from '../../utils/virtualFS'
 import type { VFSEntry } from '../../types'
 
@@ -20,6 +20,17 @@ export function SaveFileDialog({ fsId, initialPath = '/', initialName = '', titl
   const [newFolderName, setNewFolderName] = useState('')
   const [showNewFolder, setShowNewFolder] = useState(false)
   const [error, setError] = useState('')
+  const filenameRef = useRef<HTMLInputElement>(null)
+
+  // Ready to type over, as any file dialog is: the name focused with its stem
+  // selected, so "game" + Enter makes game.py.
+  useEffect(() => {
+    const input = filenameRef.current
+    if (!input) return
+    input.focus()
+    const dot = input.value.lastIndexOf('.')
+    input.setSelectionRange(0, dot > 0 ? dot : input.value.length)
+  }, [])
 
   useEffect(() => {
     listChildren(fsId, currentPath).then(children => {
@@ -126,8 +137,8 @@ export function SaveFileDialog({ fsId, initialPath = '/', initialName = '', titl
           {error && <p className="text-red-400 text-xs">{error}</p>}
           <div className="flex gap-2 items-center">
             <label className="text-xs text-slate-400 flex-shrink-0">Filename:</label>
-            <input value={filename} onChange={e => setFilename(e.target.value)}
-              onKeyDown={e => { if (e.key === 'Enter') void handleSave() }}
+            <input ref={filenameRef} value={filename} onChange={e => setFilename(e.target.value)}
+              onKeyDown={e => { if (e.key === 'Enter') void handleSave(); if (e.key === 'Escape') onCancel() }}
               className="flex-1 bg-slate-900 border border-slate-600 rounded px-2 py-1 text-sm text-white focus:outline-none focus:ring-1 focus:ring-emerald-400"
               placeholder="filename.py" />
           </div>

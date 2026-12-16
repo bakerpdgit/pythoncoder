@@ -84,6 +84,8 @@ Three layers, all of which should pass before a change is called done:
   the tab group. `display.spec.ts` covers the Display pane across runs: emptied
   at every run's start, the console folding for a drawing and opening on the
   first print, and input() borrowing the Console tab until the next drawing.
+  `autocomplete.spec.ts` covers Jedi's suggestions (`append` after a list,
+  `sqrt` after `math.`, a call's parameters) and the setting switching it off.
   `parsons.spec.ts` covers Parsons puzzles: a given-indentation puzzle with two
   blocks arranged by Alt+↑ and by drag, its distractor hidden, Submit and
   Run; student indentation with ←/→; the arrangement surviving a reload, and a
@@ -186,10 +188,12 @@ src/
     p5/                       # Coder's p5: sketches drawn on a canvas in a tkinter window
     pyp5js.py                 # `from pyp5js import *` as `from p5 import *`
     coder_charts.py           # marks a chart: describes figures as facts, compares two programs'
+    coder_complete.py         # autocomplete: Jedi's completions, docs and signatures as JSON
   workers/
     tracer.worker.ts          # Pyodide trace worker (imported via ?worker)
     workerSync.ts             # how that worker blocks on the page: shared memory, or a held request
     tester.worker.ts          # Pyodide worker for running challenge tests
+    completion.worker.ts      # Jedi in a Pyodide of its own: autocomplete
   utils/
     codeAnalysis.ts           # Python source parsing (classes, functions, outline)
     importGraph.ts            # which .py files a run can reach through its imports
@@ -235,6 +239,7 @@ src/
     isolationStatus.ts        # Why a tab is not cross-origin isolated, in words
     storage.ts                # localStorage helpers (theme, notes, fixed inputs, layout)
     shortcuts.ts              # F5 / Ctrl+F5 / Ctrl+Shift+F5 / F10 / F11 → an action
+    completion.ts             # autocomplete: the completion worker's client, Monaco providers
     tabGroup.ts               # the central column's tab group (pure layout rules)
     versionCheck.ts           # Background poll for new deployed versions
   components/
@@ -1292,6 +1297,38 @@ https, isolated but no SharedArrayBuffer, a WebKit tab with no service worker
   `beginStdctxRun` and `beginMainThreadCanvasRun` each force `visiblePanels.output`
   true and select their surface. Without that, a debug run draws into a hidden
   panel and looks as though it did nothing.
+
+### Autocomplete is Jedi, in a worker of its own
+
+- Monaco knows no Python beyond its tokenizer, so on its own it offers only
+  words already in the file. **Jedi** (with parso and its bundled typeshed
+  stubs) ships with Pyodide; `workers/completion.worker.ts` loads it into a
+  Pyodide of its own — never a program's, since a run can hold its worker for
+  minutes — and `python/coder_complete.py` asks it: `complete`, `describe`
+  (signature and first docstring paragraph, fetched only for the item on
+  show, through `resolveCompletionItem`) and `signatures` (parameter hints).
+- `utils/completion.ts` is the page's side: `CompletionClient` and
+  `registerPythonCompletion`, registered once per Monaco instance
+  (`monacoWithCompletion`, since the dev server can make a second). Every
+  request carries the editor's live text; the filesystem's `.py` files are
+  sent separately (`syncCompletionFiles`: on the editor's focus at most every
+  2s, a filesystem switch, a run's end) and written under `/project`, so
+  `import helper` completes from the student's own modules.
+- It starts on the editor's **first focus**, and then only after the trace
+  worker's warm-up says `runtime-ready` (or 10s), so it never competes with
+  the first Run. Jedi's first answer costs a second or two of stub reading,
+  which the worker pays while warming. Until it is ready — and if it fails,
+  for good — the providers answer nothing and Monaco's word-based suggestions
+  are what the student sees.
+- The worker answers newest first: a request overtaken while it waits gets
+  `null`, so fast typing never builds a backlog. Requests time out (8s the
+  first, then 2s).
+- **Settings → Autocomplete** (`appSettings.autocomplete`, default on) turns
+  it off for assessments: the worker is disposed and never started again
+  until it is switched back on.
+- Tests: `completion.test.ts` (the client against a fake worker, and
+  `coder_complete.py` under native Python with `jedi` — CI installs
+  `jedi==0.19.2`, the version Pyodide 0.29.3 ships), `e2e/autocomplete.spec.ts`.
 
 ### Keyboard shortcuts
 

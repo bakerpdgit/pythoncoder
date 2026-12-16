@@ -151,9 +151,10 @@ export const getStoredSettings = (): AppSettings => {
       useFixedInputs: parsed.useFixedInputs === true,
       inlineTraceValues: parsed.inlineTraceValues !== false,
       stayOnRunView: parsed.stayOnRunView === true,
+      autocomplete: parsed.autocomplete !== false,
     }
   } catch {
-    return { turtleMode: 'cpython', inputMode: 'inline-console', useFixedInputs: false, inlineTraceValues: true, stayOnRunView: false }
+    return { turtleMode: 'cpython', inputMode: 'inline-console', useFixedInputs: false, inlineTraceValues: true, stayOnRunView: false, autocomplete: true }
   }
 }
 

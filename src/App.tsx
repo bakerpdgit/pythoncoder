@@ -3,6 +3,9 @@ import TracerWorker from './workers/tracer.worker.ts?worker'
 import TesterWorker from './workers/tester.worker.ts?worker'
 import tracerWorkerUrl from './workers/tracer.worker.ts?worker&url'
 import testerWorkerUrl from './workers/tester.worker.ts?worker&url'
+import CompletionWorker from './workers/completion.worker.ts?worker'
+import completionWorkerUrl from './workers/completion.worker.ts?worker&url'
+import { CompletionClient, registerPythonCompletion } from './utils/completion'
 import Editor, { type Monaco, loader } from '@monaco-editor/react'
 
 // In dev, use the locally-installed monaco-editor instead of CDN to avoid the
@@ -212,9 +215,15 @@ const buildBreakpointDecorations = (map: Map<number, Breakpoint>): MonacoEditor.
     }
   })
 
-// The app's two workers, as Vite builds them and by address (utils/workerBoot.ts).
+// The app's workers, as Vite builds them and by address (utils/workerBoot.ts).
 const TRACER_SCRIPT: WorkerScript = { create: () => new TracerWorker(), url: tracerWorkerUrl }
 const TESTER_SCRIPT: WorkerScript = { create: () => new TesterWorker(), url: testerWorkerUrl }
+const COMPLETION_SCRIPT: WorkerScript = { create: () => new CompletionWorker(), url: completionWorkerUrl }
+
+/** Monaco instances that already have Jedi as their Python completion provider. */
+const monacoWithCompletion = new WeakSet<object>()
+/** Python files bigger than this are not sent to the completion worker. */
+const COMPLETION_MAX_FILE_BYTES = 200_000
 
 /**
  * The rung this tab starts on (utils/runtimeFallback.ts): shared memory where
@@ -309,6 +318,8 @@ export default function App() {
   const [runtimePreference, setRuntimePreference] = useState<RuntimeKey>('trace-worker')
   const [appSettings, setAppSettings] = useState<AppSettings>(() => getStoredSettings())
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
+  const autocompleteOnRef = useRef(appSettings.autocomplete)
+  autocompleteOnRef.current = appSettings.autocomplete
   const initialLayoutPrefs = useMemo(() => getStoredLayoutPrefs(), [])
   const [viewMode, setViewMode] = useState<ViewMode>(initialLayoutPrefs.viewMode)
   const [visiblePanels, setVisiblePanels] = useState<PanelVisibility>(() => ({ ...initialLayoutPrefs.visiblePanels }))
@@ -339,6 +350,10 @@ export default function App() {
   const [activeFilesystemId, setActiveFilesystemId] = useState<string>('default')
   const [currentWorkingDir, setCurrentWorkingDir] = useState<string>('/')
   const [openFilePath, setOpenFilePath] = useState<string | null>(null)
+  const completionPathRef = useRef('main.py')
+  completionPathRef.current = openFilePath ?? 'main.py'
+  const completionFsRef = useRef(activeFilesystemId)
+  completionFsRef.current = activeFilesystemId
   const [bookNavState, setBookNavState] = useState<BookNavState | null>(null)
   const [activeBookChallenge, setActiveBookChallenge] = useState<BookChallenge | null>(null)
   const [completedChallenges, setCompletedChallenges] = useState<Record<string, boolean>>(() => getStoredCompletions())
@@ -626,6 +641,55 @@ export default function App() {
   // The student closed the slider: no more steps for the rest of this run.
   const pyTurtleDismissedRef = useRef(false)
 
+  // ── Autocomplete (utils/completion.ts) ──
+  const completionClientRef = useRef<CompletionClient | null>(null)
+  // Called when the warm-up trace worker has its runtime: autocomplete starts after it.
+  const traceWarmedRef = useRef<(() => void) | null>(null)
+  const completionStartingRef = useRef(false)
+  const completionSyncAtRef = useRef(0)
+
+  /** Send the active filesystem's Python files, so imports of the student's own modules complete. */
+  const syncCompletionFiles = (force = false) => {
+    const client = completionClientRef.current
+    if (!client) return
+    const now = Date.now()
+    if (!force && now - completionSyncAtRef.current < 2000) return
+    completionSyncAtRef.current = now
+    const fsId = completionFsRef.current
+    void getAllFiles(fsId).then(files => {
+      if (completionFsRef.current !== fsId) return
+      const decoder = new TextDecoder()
+      const texts: Record<string, string> = {}
+      for (const file of files) {
+        if (!file.path.endsWith('.py') || file.content.byteLength > COMPLETION_MAX_FILE_BYTES) continue
+        texts[file.path] = decoder.decode(file.content)
+      }
+      client.setFiles(texts)
+    }).catch(() => { /* completion simply knows fewer modules */ })
+  }
+
+  /**
+   * Start Jedi's worker, once the student is in the editor. It waits for the
+   * trace worker's warm-up (or 10s), so it never competes with the first Run.
+   */
+  const startCompletion = () => {
+    if (!autocompleteOnRef.current || completionClientRef.current || completionStartingRef.current) return
+    completionStartingRef.current = true
+    const begin = () => {
+      if (completionClientRef.current || !autocompleteOnRef.current) { completionStartingRef.current = false; return }
+      traceWarmedRef.current = null
+      const client = new CompletionClient(() => startAppWorker(COMPLETION_SCRIPT))
+      completionClientRef.current = client
+      completionStartingRef.current = false
+      client.start()
+      syncCompletionFiles(true)
+    }
+    const warming = prewarmedTraceWorkerRef.current !== null && !workersHeardRef.current.has(prewarmedTraceWorkerRef.current)
+    if (!warming) { begin(); return }
+    const timer = window.setTimeout(begin, 10_000)
+    traceWarmedRef.current = () => { window.clearTimeout(timer); begin() }
+  }
+
   /** Start one of the app's workers, the way this tab has found works. */
   const startAppWorker = (script: WorkerScript): Worker => {
     const boot = workerBootRef.current
@@ -642,7 +706,7 @@ export default function App() {
 
   /** Start workers from copies from now on. Resolves to null, or to why that cannot be done. */
   const switchToBlobBoot = (): Promise<string | null> => {
-    blobBootRef.current ??= prepareBlobBoot([TRACER_SCRIPT, TESTER_SCRIPT], import.meta.env.DEV).then(problem => {
+    blobBootRef.current ??= prepareBlobBoot([TRACER_SCRIPT, TESTER_SCRIPT, COMPLETION_SCRIPT], import.meta.env.DEV).then(problem => {
       if (problem) blobBootFailedRef.current = true
       else workerBootRef.current = 'blob'
       return problem
@@ -669,6 +733,7 @@ export default function App() {
     }
     worker.onmessage = (event: MessageEvent) => {
       workersHeardRef.current.add(worker)
+      if (event.data?.type === 'runtime-ready') traceWarmedRef.current?.()
       if (event.data?.type === 'warm-error') discardWarmWorker()
     }
     worker.onerror = () => {
@@ -1076,6 +1141,22 @@ export default function App() {
     // the run that is being restarted on the new one.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // Autocomplete learns the student's modules again whenever they may have
+  // changed: another filesystem, or a run that may have written files.
+  useEffect(() => {
+    if (!isRunning) syncCompletionFiles(true)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeFilesystemId, isRunning])
+
+  // Switched off: its worker goes, and is started afresh if it is switched on.
+  useEffect(() => {
+    if (appSettings.autocomplete) return
+    completionClientRef.current?.dispose()
+    completionClientRef.current = null
+  }, [appSettings.autocomplete])
+
+  useEffect(() => () => { completionClientRef.current?.dispose() }, [])
 
   // If code or the user's preference selects main-thread execution, warm that
   // cached runtime too. This does not compete with the default trace worker.
@@ -1550,6 +1631,17 @@ export default function App() {
     // hid the code panel, and the [breakpoints] effect won't re-fire on remount.
     breakpointDecorationsRef.current.set(buildBreakpointDecorations(breakpointsRef.current))
     applyEditorIndent(detectIndentUnit(editor.getValue()) ?? DEFAULT_INDENT)
+
+    // Autocomplete: Jedi answers for every Python model of this Monaco instance.
+    if (!monacoWithCompletion.has(monaco)) {
+      monacoWithCompletion.add(monaco)
+      registerPythonCompletion(monaco, {
+        client: () => completionClientRef.current,
+        enabled: () => autocompleteOnRef.current,
+        path: () => completionPathRef.current,
+      })
+    }
+    editor.onDidFocusEditorText(() => { startCompletion(); syncCompletionFiles() })
 
     editor.onMouseDown(e => {
       if (e.event.leftButton && e.target.type === monaco.editor.MouseTargetType.GUTTER_GLYPH_MARGIN) {

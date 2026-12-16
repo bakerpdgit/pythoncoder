@@ -129,6 +129,28 @@ export const SettingsDialog = ({ isOpen, settings, onClose, onSettingsChange }: 
             </label>
           </div>
 
+          {/* Autocomplete */}
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+              Autocomplete
+            </div>
+            <p className="mb-3 text-xs text-slate-400 leading-relaxed">
+              Suggest names as you type: after <code className="rounded bg-slate-700 px-1 text-emerald-300">z.</code> a list offers <code className="rounded bg-slate-700 px-1 text-emerald-300">append</code>, a module its functions, and a call shows its parameters.
+            </p>
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-600 bg-slate-900/40 px-4 py-3 hover:border-slate-500 transition-colors">
+              <input
+                type="checkbox"
+                checked={settings.autocomplete}
+                onChange={() => onSettingsChange({ ...settings, autocomplete: !settings.autocomplete })}
+                className="mt-0.5 h-4 w-4 rounded border-slate-500 bg-slate-900 accent-emerald"
+              />
+              <span className="min-w-0">
+                <span className="block text-sm font-medium text-slate-200">Python suggestions</span>
+                <span className="block text-[11px] text-slate-500 mt-0.5">Turn off for assessments. Words already in the file are still suggested.</span>
+              </span>
+            </label>
+          </div>
+
           {/* Turtle graphics */}
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">

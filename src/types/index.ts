@@ -47,6 +47,8 @@ export interface AppSettings {
   inlineTraceValues: boolean
   /** Keep the run view on screen when a Run ends, with a bar to go back, instead of restoring the layout at once. */
   stayOnRunView: boolean
+  /** Jedi's suggestions in the editor (utils/completion.ts). */
+  autocomplete: boolean
 }
 
 export interface LayoutPrefs {

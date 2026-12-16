@@ -171,6 +171,33 @@ test('a new file opens in the editor, after the unsaved one is settled', async (
   expect(problems).toEqual([])
 })
 
+test('a new file\'s name is ready to type over: its stem selected, Enter to make it, Escape to leave', async ({ page }) => {
+  const problems = watchForErrors(page)
+  await page.goto('/')
+  await expect(editor(page)).toBeVisible()
+  await page.getByTitle('Expand sidebar').click()
+
+  await page.getByTitle('New file or folder').hover()
+  await page.getByRole('button', { name: 'New file', exact: true }).click()
+  const naming = page.getByRole('dialog', { name: 'New file' })
+  const name = naming.getByPlaceholder('filename.py')
+  await expect(name).toBeFocused()
+  expect(await name.evaluate((input: HTMLInputElement) =>
+    input.value.slice(input.selectionStart ?? 0, input.selectionEnd ?? 0))).toBe('new_file')
+
+  // Typing replaces the stem and keeps the extension.
+  await page.keyboard.type('game')
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('Code Editor (game.py)')).toBeVisible()
+
+  await page.getByTitle('New file or folder').hover()
+  await page.getByRole('button', { name: 'New file', exact: true }).click()
+  await expect(name).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(naming).toHaveCount(0)
+  expect(problems).toEqual([])
+})
+
 test('the tab group puts panels behind tabs without losing what they hold', async ({ page }) => {
   const problems = watchForErrors(page)
   await page.goto('/')
