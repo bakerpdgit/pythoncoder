@@ -1,5 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<!--
+  writingsuggestions="false" switches off the browser's own writing helpers
+  (Edge's Copilot "rewrite" dot and inline text prediction, Chrome's and
+  Safari's writing suggestions) on every field of the page: it is inherited.
+  A code editor, the console and a program's input() are no place for them.
+  data-gramm* / data-enable-grammarly do the same for the Grammarly extension.
+-->
+<html lang="en" data-theme="dark" writingsuggestions="false">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +15,7 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
   </head>
-  <body>
+  <body data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
