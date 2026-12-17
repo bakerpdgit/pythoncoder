@@ -1,0 +1,60 @@
+{
+  "name": "3. Turtle graphics",
+  "id": "gep-turtle",
+  "children": [
+    {
+      "id": "gep-turtle-01",
+      "name": "1. Basic drawing",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "tests": [
+        {
+          "in": [],
+          "out": [
+            {
+              "typ": "t",
+              "filename": "c01_sol.py"
+            }
+          ]
+        }
+      ],
+      "additionalFiles": [
+        {
+          "filename": "c01_sol.py",
+          "visible": false
+        }
+      ],
+      "sol": {
+        "file": "c01_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-turtle-02",
+      "name": "2. Fill colours and pen up/down",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "tests": [
+        {
+          "in": [],
+          "out": [
+            {
+              "typ": "t",
+              "filename": "c02_sol.py"
+            }
+          ]
+        }
+      ],
+      "additionalFiles": [
+        {
+          "filename": "c02_sol.py",
+          "visible": false
+        }
+      ],
+      "sol": {
+        "file": "c02_sol.py",
+        "showSolution": false
+      }
+    }
+  ]
+}

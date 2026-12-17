@@ -69,7 +69,8 @@ Three layers, all of which should pass before a change is called done:
   (its charts must appear) and Submits every task twice — starter fails, with
   the differences in words and the expected chart; solution passes — which is
   the `chart` marking and the tester's seaborn/plotly installs run for real.
-  (`dataScienceBook.test.ts` does the same under native Python in vitest.)
+  (`dataScienceBook.test.ts` does the same under native Python in vitest, and
+  `gcseExamPracticeBook.test.ts` for the GCSE Exam Practice book.)
   `turtle.spec.ts` drives the Python turtle (CPython's turtle.py on that
   tkinter) in the trace worker — animation visible mid-move, Trace stepping
   a drawing, keys and clicks, `textinput`, Stop in an endless loop, the replay
@@ -1081,6 +1082,34 @@ https, isolated but no SharedArrayBuffer, a WebKit tab with no service worker
   own message naming how many lines do not belong, instead of js-parsons'
   generic "wrong, or in wrong order". Submit's results bar shows the first
   message (`OverallTestResult.reasons`) beside its ✗.
+- The PLS rules live in `utils/pls.harness.ts` (test-only), shared with the
+  GCSE Exam Practice book's test.
+
+#### The GCSE Exam Practice book
+
+- `GCSEExamPractice/` is Python Sponge's 36 one-activity "Section 6: Practice
+  Activities" books (`activities/` and `apages.html` on the old site) as one
+  book: a *Before you start* page, then eight sections in apages.html's order
+  (maths library, strings, turtle, lists, records, subprograms, files,
+  hardest), each `cNN.md` / `cNN.py` with its data files beside it. Unlike the
+  Parsons books its files are the source: there is no build script.
+- Every task has a model solution `cNN_sol.py`, named by `sol` (the book
+  editor's Solution tab, and its check of all solutions); the old site had
+  none. Only the two turtle tasks mount theirs, hidden, because a `t` test
+  draws it.
+- `gcseExamPracticeBook.test.ts` runs every solution and starter under native
+  Python as the tester does (prompts written, inputs from the test, the data
+  files in a fresh folder, written files read back, turtle on Coder's own
+  tkinter headless with the canonical SVG) and puts the result through the
+  real `evaluateAll`: each solution must pass and each starter fail. Every
+  `**Example input**` / `**Example output**` pair in a guide must be what the
+  solution prints, and solutions and starters must stay inside the PLS.
+- Brought over with fixes: patterns ending `\.` under `ignore: "p"` (the
+  flag strips the `.` from the pattern too, leaving an invalid regex, so the
+  maths task could never pass); `while True`, `+=`, negative indexes and a
+  two-item `print` in starters; guides with lists (the renderer has none) or
+  examples that disagreed with the program; a comment count the starter
+  already met; a file test that did not check the file's start or end.
 
 #### Authoring a puzzle in the book editor
 

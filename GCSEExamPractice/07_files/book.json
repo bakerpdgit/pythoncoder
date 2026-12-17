@@ -1,0 +1,182 @@
+{
+  "name": "7. Files",
+  "id": "gep-files",
+  "children": [
+    {
+      "id": "gep-files-01",
+      "name": "1. Reading lines",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "tests": [
+        {
+          "in": "a",
+          "out": ".*Aryan\nAdi\nAllan"
+        },
+        {
+          "in": "F",
+          "out": ".*Freya\nFei"
+        }
+      ],
+      "additionalFiles": [
+        {
+          "filename": "names.txt",
+          "visible": false
+        }
+      ],
+      "sol": {
+        "file": "c01_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-files-02",
+      "name": "2. Reading comma-separated values",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "tests": [
+        {
+          "in": [],
+          "out": [
+            {
+              "pattern": ".* 20"
+            },
+            {
+              "pattern": "open\\(FILENAME, \\\"r\\\"\\)",
+              "typ": "c+",
+              "ignore": "w"
+            },
+            {
+              "pattern": ".close()",
+              "typ": "c+",
+              "ignore": "w"
+            }
+          ]
+        }
+      ],
+      "additionalFiles": [
+        {
+          "filename": "numbers.txt",
+          "visible": false
+        }
+      ],
+      "sol": {
+        "file": "c02_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-files-03",
+      "name": "3. Writing lines",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "tests": [
+        {
+          "in": [
+            9
+          ],
+          "out": [
+            {
+              "pattern": "^0\n1\n1\n2\n3\n5\n8\n13\n21$",
+              "typ": "f+",
+              "filename": "fibonacci.txt"
+            }
+          ]
+        },
+        {
+          "in": [
+            11
+          ],
+          "out": [
+            {
+              "pattern": "^0\n1\n1\n2\n3\n5\n8\n13\n21\n34\n55$",
+              "typ": "f+",
+              "filename": "fibonacci.txt"
+            }
+          ]
+        }
+      ],
+      "sol": {
+        "file": "c03_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-files-04",
+      "name": "4. Writing records",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "tests": [
+        {
+          "in": [],
+          "out": [
+            {
+              "pattern": "^Leonardo,27\nFrancesco,23\nAlessandro,31\nLorenzo,33\nMattia,28\nThomas,26\nGabriele,25\nAndrea,32$",
+              "typ": "f+",
+              "filename": "people.txt"
+            }
+          ]
+        }
+      ],
+      "sol": {
+        "file": "c04_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-files-05",
+      "name": "5. Using readlines() and writelines()",
+      "guide": "c05.md",
+      "py": "c05.py",
+      "tests": [
+        {
+          "in": [],
+          "out": [
+            {
+              "pattern": "^b[ \\t]*\na\\s*$",
+              "typ": "f+",
+              "filename": "data.txt"
+            }
+          ]
+        }
+      ],
+      "additionalFiles": [
+        {
+          "filename": "data.txt",
+          "visible": true
+        }
+      ],
+      "sol": {
+        "file": "c05_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-files-06",
+      "name": "6. Appending",
+      "guide": "c06.md",
+      "py": "c06.py",
+      "tests": [
+        {
+          "in": [],
+          "out": [
+            {
+              "pattern": ".*\n71$",
+              "typ": "f+",
+              "filename": "digits.txt"
+            }
+          ]
+        }
+      ],
+      "additionalFiles": [
+        {
+          "filename": "digits.txt",
+          "visible": true
+        }
+      ],
+      "sol": {
+        "file": "c06_sol.py",
+        "showSolution": false
+      }
+    }
+  ]
+}

@@ -36,6 +36,11 @@
     "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/ParsonsGCSE4/book.json"
   },
   {
+    "name": "GCSE Exam Practice",
+    "github": "https://github.com/bakerpdgit/pythoncoder",
+    "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/GCSEExamPractice/book.json"
+  },
+  {
     "name": "Tracing",
     "github": "https://github.com/bakerpdgit/pythoncoder",
     "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/Tracing/book.json",

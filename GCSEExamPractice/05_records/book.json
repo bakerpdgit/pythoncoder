@@ -1,0 +1,194 @@
+{
+  "name": "5. Records (2D lists)",
+  "id": "gep-records",
+  "children": [
+    {
+      "id": "gep-records-01",
+      "name": "1. Linear search of all records",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "tests": [
+        {
+          "in": "23",
+          "out": ".*Amaan\nFelix\nPeter"
+        },
+        {
+          "in": "21",
+          "out": ".*Benjamin\nMarie\nTrevor"
+        },
+        {
+          "in": "20",
+          "out": ".*NO MATCHES.*"
+        }
+      ],
+      "sol": {
+        "file": "c01_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-records-02",
+      "name": "2. Finding a maximum for a field",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "tests": [
+        {
+          "in": "319086\n05/02/2023",
+          "out": ".*76.22"
+        },
+        {
+          "in": "319086\n05/04/2023",
+          "out": ".*not found.*"
+        },
+        {
+          "in": "x\n314106\n16/01/2023",
+          "out": ".*1.931"
+        }
+      ],
+      "sol": {
+        "file": "c02_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-records-03",
+      "name": "3. Linear search with early exit if found",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "tests": [
+        {
+          "in": "Benjamin",
+          "out": ".*44"
+        },
+        {
+          "in": "Mary",
+          "out": ".*220"
+        },
+        {
+          "in": "William",
+          "out": ".*220"
+        },
+        {
+          "in": "Amaan",
+          "out": ".*23"
+        }
+      ],
+      "sol": {
+        "file": "c03_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-records-04",
+      "name": "4. Linear search of ordered records",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "tests": [
+        {
+          "in": "BEM02",
+          "out": ".* 2 .* 5"
+        },
+        {
+          "in": "FZM01",
+          "out": ".*6 .*not found"
+        },
+        {
+          "in": "ZEE11",
+          "out": ".* 18 .* 18"
+        },
+        {
+          "in": "ZUU01",
+          "out": ".*18 .*not found"
+        }
+      ],
+      "sol": {
+        "file": "c04_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-records-05",
+      "name": "5. Building a list of records",
+      "guide": "c05.md",
+      "py": "c05.py",
+      "tests": [
+        {
+          "in": "",
+          "out": "[['A', 13], ['C', 12], ['E', 11], ['G', 10], ['I', 9], ['K', 8], ['M', 7], ['O', 6], ['Q', 5], ['S', 4], ['U', 3], ['W', 2], ['Y', 1]]"
+        }
+      ],
+      "sol": {
+        "file": "c05_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-records-06",
+      "name": "6. Deleting records from a list",
+      "guide": "c06.md",
+      "py": "c06.py",
+      "tests": [
+        {
+          "in": "22",
+          "out": ".*[['Amaan', 23], ['Benjamin', 21], ['Felix', 23], ['Marie', 21], ['Peter', 23], ['Trevor', 21]]"
+        },
+        {
+          "in": "23",
+          "out": ".*[['Benjamin', 21], ['Henrietta', 22], ['Marie', 21], ['Ravi', 22], ['Sandrine', 22], ['Trevor', 21], ['William', 22]]"
+        },
+        {
+          "in": "21",
+          "out": ".*[['Amaan', 23], ['Felix', 23], ['Henrietta', 22], ['Peter', 23], ['Ravi', 22], ['Sandrine', 22], ['William', 22]]"
+        }
+      ],
+      "sol": {
+        "file": "c06_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-records-07",
+      "name": "7. Inserting a new record in an ordered list",
+      "guide": "c07.md",
+      "py": "c07.py",
+      "tests": [
+        {
+          "in": "ZZZ01\n5",
+          "out": ".*[['APK03', 17], ['BEM02', 5], ['BUR12', 12], ['DAK07', 9], ['FUL05', 4], ['MER11', 9], ['PBM04', 15], ['RIQ01', 8], ['SEP06', 10], ['STU02', 19], ['UAI08', 2], ['VAR06', 4], ['VET03', 8], ['WAS06', 4], ['WEY12', 7], ['XIW07', 7], ['YOR02', 4], ['ZEE11', 18], ['ZZZ01', 5]]"
+        },
+        {
+          "in": "AAA01\n7",
+          "out": ".*[['AAA01', 7], ['APK03', 17], ['BEM02', 5], ['BUR12', 12], ['DAK07', 9], ['FUL05', 4], ['MER11', 9], ['PBM04', 15], ['RIQ01', 8], ['SEP06', 10], ['STU02', 19], ['UAI08', 2], ['VAR06', 4], ['VET03', 8], ['WAS06', 4], ['WEY12', 7], ['XIW07', 7], ['YOR02', 4], ['ZEE11', 18]]"
+        },
+        {
+          "in": "DAT01\n9",
+          "out": ".*[['APK03', 17], ['BEM02', 5], ['BUR12', 12], ['DAK07', 9], ['DAT01', 9], ['FUL05', 4], ['MER11', 9], ['PBM04', 15], ['RIQ01', 8], ['SEP06', 10], ['STU02', 19], ['UAI08', 2], ['VAR06', 4], ['VET03', 8], ['WAS06', 4], ['WEY12', 7], ['XIW07', 7], ['YOR02', 4], ['ZEE11', 18]]"
+        },
+        {
+          "in": "NIY04\nx\n-1\n0\n12",
+          "out": ".*invalid.*\n.*invalid.*\n.*invalid.*\n.*[['APK03', 17], ['BEM02', 5], ['BUR12', 12], ['DAK07', 9], ['FUL05', 4], ['MER11', 9], ['NIY04', 12], ['PBM04', 15], ['RIQ01', 8], ['SEP06', 10], ['STU02', 19], ['UAI08', 2], ['VAR06', 4], ['VET03', 8], ['WAS06', 4], ['WEY12', 7], ['XIW07', 7], ['YOR02', 4], ['ZEE11', 18]]"
+        }
+      ],
+      "sol": {
+        "file": "c07_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-records-08",
+      "name": "8. Formatting records as a table",
+      "guide": "c08.md",
+      "py": "c08.py",
+      "tests": [
+        {
+          "in": "",
+          "out": "+----------+----------+----------+\n+  LOC ID  +    X     +    Y     +\n+----------+----------+----------+\n|    ZK    |       4.4|      16.1|\n|    LT    |       3.9|      19.9|\n|    OH    |       6.6|      12.0|\n|    RG    |      17.4|      34.9|\n|    JD    |      12.1|      32.1|\n|    TB    |      25.0|      25.8|\n|    SX    |      26.8|      28.4|\n|    BM    |      28.2|      50.1|\n|    MJ    |      30.6|      35.5|\n|    JM    |      29.7|      57.6|\n|    WU    |      49.1|      46.4|\n|    TG    |      42.8|      72.3|\n|    MU    |      57.2|      66.7|\n|    EX    |      44.8|      57.4|\n|    TZ    |      65.9|      65.9|\n|    CN    |      56.5|      80.7|\n|    XN    |      69.7|      83.2|\n|    JW    |      77.0|      92.5|\n|    XN    |      76.7|      84.8|\n|    ZC    |      82.8|      93.6|\n+----------+----------+----------+"
+        }
+      ],
+      "sol": {
+        "file": "c08_sol.py",
+        "showSolution": false
+      }
+    }
+  ]
+}

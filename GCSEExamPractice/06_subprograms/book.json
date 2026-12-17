@@ -1,0 +1,96 @@
+{
+  "name": "6. Subprograms",
+  "id": "gep-subprograms",
+  "children": [
+    {
+      "id": "gep-subprograms-01",
+      "name": "1. Using sub-programs with parameters",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "tests": [
+        {
+          "in": "Phil\nJackson",
+          "out": ".*JACPH"
+        },
+        {
+          "in": "angie\ncates",
+          "out": ".*CATAN"
+        }
+      ],
+      "sol": {
+        "file": "c01_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-subprograms-02",
+      "name": "2. Nested calls to other sub-programs",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "tests": [
+        {
+          "in": "",
+          "out": "+----------+\n|   12.2   |\n|   8.9    |\n|   7.5    |\n|   11.3   |\n|   9.8    |\n|   13.9   |\n|   8.2    |\n|   4.8    |\n|   14.4   |\n+----------+"
+        }
+      ],
+      "sol": {
+        "file": "c02_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-subprograms-03",
+      "name": "3. Functions returning results",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "tests": [
+        {
+          "in": "abc\n2",
+          "out": ".* abcabc"
+        },
+        {
+          "in": "\ndef\nx\n0\n3",
+          "out": ".* defdefdef"
+        }
+      ],
+      "sol": {
+        "file": "c03_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-subprograms-04",
+      "name": "4. Functions receiving and returning lists",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "tests": [
+        {
+          "in": [
+            "a,b,c",
+            "d,e,f"
+          ],
+          "out": [
+            {
+              "pattern": "\\['a', 'd', 'b', 'e', 'c', 'f'\\]"
+            }
+          ]
+        },
+        {
+          "in": [
+            "1,2",
+            "3"
+          ],
+          "out": [
+            {
+              "pattern": "ERROR WITH LIST LENGTHS\n\\[\\]"
+            }
+          ]
+        }
+      ],
+      "sol": {
+        "file": "c04_sol.py",
+        "showSolution": false
+      }
+    }
+  ]
+}

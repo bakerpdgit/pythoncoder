@@ -1,0 +1,53 @@
+{
+  "name": "GCSE Exam Practice",
+  "id": "gcse-exam-practice",
+  "children": [
+    {
+      "id": "gep-start",
+      "name": "Before you start",
+      "guide": "start.md",
+      "py": "start.py",
+      "isExample": true
+    },
+    {
+      "id": "gep-maths",
+      "name": "1. The maths library",
+      "bookLink": "./01_maths_library/book.json"
+    },
+    {
+      "id": "gep-strings",
+      "name": "2. String processing",
+      "bookLink": "./02_strings/book.json"
+    },
+    {
+      "id": "gep-turtle",
+      "name": "3. Turtle graphics",
+      "bookLink": "./03_turtle/book.json"
+    },
+    {
+      "id": "gep-lists",
+      "name": "4. Lists",
+      "bookLink": "./04_lists/book.json"
+    },
+    {
+      "id": "gep-records",
+      "name": "5. Records (2D lists)",
+      "bookLink": "./05_records/book.json"
+    },
+    {
+      "id": "gep-subprograms",
+      "name": "6. Subprograms",
+      "bookLink": "./06_subprograms/book.json"
+    },
+    {
+      "id": "gep-files",
+      "name": "7. Files",
+      "bookLink": "./07_files/book.json"
+    },
+    {
+      "id": "gep-hardest",
+      "name": "8. Hardest problems",
+      "bookLink": "./08_hardest/book.json"
+    }
+  ]
+}

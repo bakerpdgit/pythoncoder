@@ -7,6 +7,7 @@ import {
   assembleCode, gradeParsons, parseParsonsSource, parsonsSummary,
   type ParsonsArrangement, type ParsonsBlock, type ParsonsIndentMode, type ParsonsProblem,
 } from './parsons'
+import { NOT_IN_PLS, blankStrings, printTakesOneItem } from './pls.harness'
 
 // The shipped Parsons GCSE books (ParsonsGCSE1/, …): every puzzle's answer must
 // run under native Python on the sample inputs in the book's checks.json, and
@@ -180,33 +181,6 @@ function nearMisses(problem: ParsonsProblem): Variant[] {
     }
   }
   return variants
-}
-
-// Constructs outside the PLS. Each pattern is checked against the answer code
-// with string literals blanked out, so a prompt mentioning "in" is fine.
-const NOT_IN_PLS: Array<[RegExp, string]> = [
-  [/\bf"|\bf'/, 'f-string'],
-  [/\b(break|continue|lambda|try|except|with|global|pass)\b/, 'keyword outside the PLS'],
-  [/\b(?:[-+*/%]|\/\/|\*\*)=/, 'compound assignment'],
-  [/\bif\b[^:]*\bin\b|\bwhile\b[^:]*\bin\b|\bnot in\b/, '"in" used as a test'],
-  [/\[\s*-\s*\d/, 'negative index'],
-  [/\b(max|min|sum|sorted|abs|enumerate|zip|map|filter|any|all|type|isinstance)\(/, 'built-in outside the PLS'],
-  [/\.(pop|remove|sort|reverse|join|count|startswith|endswith|title|capitalize|isnumeric|append_|extend)\(/, 'method outside the PLS'],
-  [/\bfor\s+_\b/, 'identifier must start with a letter'],
-]
-
-const blankStrings = (line: string) => line.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""')
-
-function printTakesOneItem(line: string): boolean {
-  const at = line.indexOf('print(')
-  if (at === -1) return true
-  let depth = 0
-  for (const ch of line.slice(at + 6)) {
-    if (ch === '(' || ch === '[') depth++
-    else if (ch === ')' || ch === ']') { if (depth === 0) return true; depth-- }
-    else if (ch === ',' && depth === 0) return false
-  }
-  return true
 }
 
 describe.each(BOOKS)('%s', bookName => {

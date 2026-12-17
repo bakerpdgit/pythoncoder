@@ -1,0 +1,112 @@
+{
+  "name": "8. Hardest problems",
+  "id": "gep-hardest",
+  "children": [
+    {
+      "id": "gep-hardest-01",
+      "name": "1. Subprograms returning an array",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "tests": [
+        {
+          "in": [
+            "froggie"
+          ],
+          "out": [
+            {
+              "pattern": "eio\n"
+            },
+            {
+              "typ": "-",
+              "pattern": "f"
+            },
+            {
+              "typ": "c+",
+              "pattern": "def findVowels\\("
+            },
+            {
+              "typ": "c+",
+              "pattern": "(?:#[^#]*){12}"
+            }
+          ]
+        },
+        {
+          "in": [
+            "education"
+          ],
+          "out": [
+            {
+              "pattern": "oiaue\n"
+            }
+          ]
+        }
+      ],
+      "sol": {
+        "file": "c01_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-hardest-02",
+      "name": "2. Combined file reading and writing",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "tests": [
+        {
+          "in": [
+            "6"
+          ],
+          "out": [
+            {
+              "typ": "f+",
+              "filename": "data2.txt",
+              "pattern": "^9,10\\n10,11\\n11,12\\n12,13\\n13,14\\n14,15$"
+            },
+            {
+              "typ": "c+",
+              "pattern": "input\\("
+            }
+          ]
+        },
+        {
+          "in": [
+            "1"
+          ],
+          "out": [
+            {
+              "typ": "f+",
+              "filename": "data2.txt",
+              "pattern": "^9,10$"
+            }
+          ]
+        }
+      ],
+      "additionalFiles": [
+        {
+          "filename": "data.txt",
+          "visible": true
+        }
+      ],
+      "sol": {
+        "file": "c02_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-hardest-03",
+      "name": "3. Merging sorted arrays of records",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "tests": [
+        {
+          "in": "",
+          "out": "[['Jane', 17, True], ['Danny', 18, True], ['Amy', 28, True], ['Steve', 29, True], ['Trevor', 34, True], ['Mary', 36, True], ['Alice', 55, True], ['Nina', 59, True]]"
+        }
+      ],
+      "sol": {
+        "file": "c03_sol.py",
+        "showSolution": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "name": "1. The maths library",
+  "id": "gep-maths",
+  "children": [
+    {
+      "id": "gep-maths-01",
+      "name": "1. Using sqrt, floor and ceil",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "tests": [
+        {
+          "in": [
+            5
+          ],
+          "out": [
+            {
+              "pattern": "The square root of 5 is between 2 and 3",
+              "ignore": "wcp"
+            },
+            {
+              "typ": "c+",
+              "pattern": "\nroot = 0.0"
+            },
+            {
+              "typ": "c+",
+              "pattern": "\nabove = 0"
+            },
+            {
+              "typ": "c+",
+              "pattern": "\nbelow = 0"
+            }
+          ]
+        },
+        {
+          "in": [
+            17
+          ],
+          "out": [
+            {
+              "pattern": "The square root of 17 is between 4 and 5",
+              "ignore": "wcp"
+            },
+            {
+              "typ": "c+",
+              "pattern": "\nroot = 0.0"
+            },
+            {
+              "typ": "c+",
+              "pattern": "\nabove = 0"
+            },
+            {
+              "typ": "c+",
+              "pattern": "\nbelow = 0"
+            }
+          ]
+        },
+        {
+          "in": [
+            10
+          ],
+          "out": [
+            {
+              "pattern": "The square root of 10 is between 3 and 4",
+              "ignore": "wcp"
+            },
+            {
+              "typ": "c+",
+              "pattern": "\nroot = 0.0"
+            },
+            {
+              "typ": "c+",
+              "pattern": "\nabove = 0"
+            },
+            {
+              "typ": "c+",
+              "pattern": "\nbelow = 0"
+            }
+          ]
+        }
+      ],
+      "sol": {
+        "file": "c01_sol.py",
+        "showSolution": false
+      }
+    }
+  ]
+}

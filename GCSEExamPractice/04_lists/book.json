@@ -1,0 +1,166 @@
+{
+  "name": "4. Lists",
+  "id": "gep-lists",
+  "children": [
+    {
+      "id": "gep-lists-01",
+      "name": "1. Pairing items by index",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "tests": [
+        {
+          "in": "",
+          "out": ".*3088.*"
+        }
+      ],
+      "sol": {
+        "file": "c01_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-lists-02",
+      "name": "2. Counting elements based on a condition",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "tests": [
+        {
+          "in": "7",
+          "out": ".* 35"
+        },
+        {
+          "in": "5",
+          "out": ".* 34"
+        },
+        {
+          "in": "72",
+          "out": ".*invalid.*"
+        },
+        {
+          "in": "a",
+          "out": ".*invalid.*"
+        }
+      ],
+      "sol": {
+        "file": "c02_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-lists-03",
+      "name": "3. Finding subsequent items in a list",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "tests": [
+        {
+          "in": "233",
+          "out": ".*233 and 239 .*"
+        },
+        {
+          "in": "290",
+          "out": ".*293 .*"
+        },
+        {
+          "in": "299",
+          "out": ".*no numbers .*"
+        }
+      ],
+      "sol": {
+        "file": "c03_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-lists-04",
+      "name": "4. Totalling a section of a list",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "tests": [
+        {
+          "in": "5\n57",
+          "out": ".* 586"
+        },
+        {
+          "in": "21\n46",
+          "out": ".* 255"
+        }
+      ],
+      "sol": {
+        "file": "c04_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-lists-05",
+      "name": "5. Finding max and min by iteration",
+      "guide": "c05.md",
+      "py": "c05.py",
+      "tests": [
+        {
+          "in": "",
+          "out": ".* 59.84"
+        }
+      ],
+      "sol": {
+        "file": "c05_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-lists-06",
+      "name": "6. Merging two ordered lists",
+      "guide": "c06.md",
+      "py": "c06.py",
+      "tests": [
+        {
+          "in": "",
+          "out": ".*[5, 18, 26, 45, 59, 68, 69, 75, 98, 99, 103, 114, 128, 134, 141, 145, 165, 174, 187, 187, 210, 224, 259, 259, 263, 277, 282, 317, 318, 325, 332, 342, 367, 380, 388, 392, 410, 414, 428, 447, 456, 467, 474, 498, 509, 513, 517, 523, 545, 566, 568, 577, 578, 593, 614, 615, 632, 635, 665, 670, 685, 694, 698, 701, 701, 702, 705, 705, 707, 707, 713, 716, 764, 783, 797, 797, 798, 799, 804, 814, 846, 854, 863, 872, 879, 879, 880, 880, 894, 896, 924, 940, 947, 949, 952, 955, 965, 969, 970, 983]"
+        }
+      ],
+      "sol": {
+        "file": "c06_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-lists-07",
+      "name": "7. Iterating in reverse order",
+      "guide": "c07.md",
+      "py": "c07.py",
+      "tests": [
+        {
+          "in": "",
+          "out": ".*eoeaoieeeioauauuiiiieuiaiuiiaaeioouuaoaoa"
+        }
+      ],
+      "sol": {
+        "file": "c07_sol.py",
+        "showSolution": false
+      }
+    },
+    {
+      "id": "gep-lists-08",
+      "name": "8. Inserting at a position",
+      "guide": "c08.md",
+      "py": "c08.py",
+      "tests": [
+        {
+          "in": "Alex",
+          "out": ".*['Alex', 'Amaan', 'Benjamin', 'Felix', 'Henrietta', 'Marie', 'Peter', 'Ravi', 'Sandrine', 'Trevor', 'William']"
+        },
+        {
+          "in": "Gareth",
+          "out": ".*['Amaan', 'Benjamin', 'Felix', 'Gareth', 'Henrietta', 'Marie', 'Peter', 'Ravi', 'Sandrine', 'Trevor', 'William']"
+        },
+        {
+          "in": "Zed",
+          "out": ".*['Amaan', 'Benjamin', 'Felix', 'Henrietta', 'Marie', 'Peter', 'Ravi', 'Sandrine', 'Trevor', 'William', 'Zed']"
+        }
+      ],
+      "sol": {
+        "file": "c08_sol.py",
+        "showSolution": false
+      }
+    }
+  ]
+}
