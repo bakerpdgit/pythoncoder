@@ -31,6 +31,11 @@
     "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/ParsonsGCSE3/book.json"
   },
   {
+    "name": "Parsons GCSE 4",
+    "github": "https://github.com/bakerpdgit/pythoncoder",
+    "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/ParsonsGCSE4/book.json"
+  },
+  {
     "name": "Tracing",
     "github": "https://github.com/bakerpdgit/pythoncoder",
     "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/Tracing/book.json",

@@ -35,15 +35,17 @@ def section(folder, sid, name):
 
 
 def puzzle(sec, name, task, py, inputs=None, indent="given", note="", runs=1, intro="", files=None,
-           picture=False):
+           picture=False, questions=None):
     """files: data files the program reads, {name: text}, shown in the guide and
     mounted beside the puzzle. picture: a turtle puzzle, whose guide shows the
-    answer's drawing (Coder's turtle preview, from a hidden clean copy)."""
+    answer's drawing (Coder's turtle preview, from a hidden clean copy).
+    questions: things to think about once it is solved, not marked."""
     sec["puzzles"].append({
         "name": name, "task": textwrap.dedent(task).strip(), "py": textwrap.dedent(py).lstrip("\n"),
         "inputs": inputs or [[]], "indent": indent, "note": textwrap.dedent(note).strip(),
         "runs": runs, "intro": textwrap.dedent(intro).strip(),
         "files": {k: textwrap.dedent(v).lstrip("\n") for k, v in (files or {}).items()}, "picture": picture,
+        "questions": [" ".join(textwrap.dedent(q).split()) for q in (questions or [])],
     })
 
 
@@ -149,6 +151,12 @@ def guide(p, number):
         parts += [unwrap(STUDENT_INDENT), ""]
     if p["note"]:
         parts += [unwrap(p["note"]), ""]
+    if p["questions"]:
+        # One quote box: a bare ">" line starts a new paragraph inside it.
+        quote = ["> **Think about it** once it works. These are not marked."]
+        for i, q in enumerate(p["questions"], 1):
+            quote += [">", f"> **{i}.** {q}"]
+        parts += quote + [""]
     return "\n".join(parts).rstrip() + "\n"
 
 

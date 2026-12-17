@@ -1,0 +1,21 @@
+{
+  "name": "Parsons GCSE 4",
+  "id": "parsons-gcse-4",
+  "children": [
+    {
+      "id": "pg4-a",
+      "name": "1. Selection, loops and subprograms",
+      "bookLink": "./01_selection_loops_subprograms/book.json"
+    },
+    {
+      "id": "pg4-b",
+      "name": "2. Strings, lists and algorithms",
+      "bookLink": "./02_strings_lists_algorithms/book.json"
+    },
+    {
+      "id": "pg4-c",
+      "name": "3. Files and graphics",
+      "bookLink": "./03_files_and_graphics/book.json"
+    }
+  ]
+}

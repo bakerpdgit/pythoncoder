@@ -1050,7 +1050,7 @@ https, isolated but no SharedArrayBuffer, a WebKit tab with no service worker
 
 #### The Parsons GCSE books
 
-- `ParsonsGCSE1/`, `ParsonsGCSE2/` and `ParsonsGCSE3/` (and later 4; plan in
+- `ParsonsGCSE1/` to `ParsonsGCSE4/` (plan and contents in
   `ParsonsGCSE1/PLAN.md`) are shipped Parsons books kept inside the Edexcel
   GCSE Programming Language Subset: no f-strings, `break`, `+=`, `in` as a
   test, negative indexes, `global`, or `print` of more than one item. Each is

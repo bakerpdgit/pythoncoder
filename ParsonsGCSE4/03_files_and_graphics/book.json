@@ -1,0 +1,81 @@
+{
+  "name": "3. Files and graphics",
+  "id": "pg4-c",
+  "children": [
+    {
+      "id": "pg4-c-01",
+      "name": "1. Weather records",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      },
+      "additionalFiles": [
+        {
+          "filename": "temperatures.csv",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "pg4-c-02",
+      "name": "2. Finding a name",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      },
+      "additionalFiles": [
+        {
+          "filename": "names.txt",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "pg4-c-03",
+      "name": "3. Stock update",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      },
+      "additionalFiles": [
+        {
+          "filename": "stock.csv",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "pg4-c-04",
+      "name": "4. Sales bar chart",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      },
+      "tests": [
+        {
+          "in": [],
+          "out": [
+            {
+              "typ": "t",
+              "filename": "c04_drawing.py"
+            }
+          ]
+        }
+      ],
+      "additionalFiles": [
+        {
+          "filename": "c04_drawing.py",
+          "visible": false
+        }
+      ]
+    }
+  ]
+}

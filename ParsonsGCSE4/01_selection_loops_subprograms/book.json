@@ -1,0 +1,46 @@
+{
+  "name": "1. Selection, loops and subprograms",
+  "id": "pg4-a",
+  "children": [
+    {
+      "id": "pg4-a-01",
+      "name": "1. Café receipt",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    },
+    {
+      "id": "pg4-a-02",
+      "name": "2. Times tables quiz",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    },
+    {
+      "id": "pg4-a-03",
+      "name": "3. Unit converter",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    },
+    {
+      "id": "pg4-a-04",
+      "name": "4. Password checker",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    }
+  ]
+}

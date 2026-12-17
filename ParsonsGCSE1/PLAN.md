@@ -9,7 +9,7 @@ once. They go in the Learning menu straight after Tutorial 4.
 | Parsons GCSE 1 | sequencing, data types, strings, selection, `for`, `while`, nested loops, mixed problems | **built** |
 | Parsons GCSE 2 | lists (1D and 2D), procedures, parameters, functions, scope, standard algorithms | **built** |
 | Parsons GCSE 3 | `math`, `random`, `time`, `turtle`; reading and writing files | **built** |
-| Parsons GCSE 4 | full Edexcel-style "rearrange the lines" exam questions | planned |
+| Parsons GCSE 4 | full Edexcel-style "rearrange the lines" exam questions | **built** |
 
 ## House rules for all four books (from the PLS)
 
@@ -190,7 +190,7 @@ guide shows the answer's drawing through Coder's turtle preview, and each
 data file is listed in the guide and mounted beside the puzzle. Guides show
 what a writing program leaves in its file afterwards.
 
-## Parsons GCSE 4: exam-style questions (planned)
+## Parsons GCSE 4: exam-style questions (built)
 
 Edexcel Paper 2 includes "the lines of this program are in the wrong order"
 questions, where students must also get the indentation right. Book 4 is
@@ -212,3 +212,16 @@ function; a 2D seating plan search; a turtle bar chart drawn from a list;
 bubble sort of records; a high-score file update; a menu-driven unit
 converter; a dice simulation with `random`; a binary search over a sorted
 file of names.
+
+As built: twelve programs in three sections, each guide ending with
+"Think about it" questions (the `questions` argument of `puzzle()`).
+
+| Section | Puzzles |
+| --- | --- |
+| 1. Selection, loops and subprograms | Café receipt, Times tables quiz, Unit converter, Password checker |
+| 2. Strings, lists and algorithms | Caesar cipher, Seating plan, Leaderboard (bubble sort of records), Dice simulation |
+| 3. Files and graphics | Weather records (CSV), Finding a name (binary search of a file), Stock update (read, update, write), Sales bar chart (turtle) |
+
+The high-score file update and the menu-driven converter from the list above
+became Stock update (Book 3 already has a high-score table) and Unit
+converter.

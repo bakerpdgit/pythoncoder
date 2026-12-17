@@ -1,0 +1,46 @@
+{
+  "name": "2. Strings, lists and algorithms",
+  "id": "pg4-b",
+  "children": [
+    {
+      "id": "pg4-b-01",
+      "name": "1. Caesar cipher",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    },
+    {
+      "id": "pg4-b-02",
+      "name": "2. Seating plan",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    },
+    {
+      "id": "pg4-b-03",
+      "name": "3. Leaderboard",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    },
+    {
+      "id": "pg4-b-04",
+      "name": "4. Dice simulation",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    }
+  ]
+}
