@@ -1,0 +1,76 @@
+{
+  "name": "5. Looping with for",
+  "id": "pg1-for",
+  "children": [
+    {
+      "id": "pg1-for-01",
+      "name": "1. Hello five times",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-for-02",
+      "name": "2. Countdown",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-for-03",
+      "name": "3. Green bottles",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-for-04",
+      "name": "4. Square numbers",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-for-05",
+      "name": "5. Totals and averages",
+      "guide": "c05.md",
+      "py": "c05.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-for-06",
+      "name": "6. Counting capitals",
+      "guide": "c06.md",
+      "py": "c06.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    },
+    {
+      "id": "pg1-for-07",
+      "name": "7. Times tables",
+      "guide": "c07.md",
+      "py": "c07.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    }
+  ]
+}

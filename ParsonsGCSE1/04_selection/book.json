@@ -1,0 +1,76 @@
+{
+  "name": "4. Selection",
+  "id": "pg1-sel",
+  "children": [
+    {
+      "id": "pg1-sel-01",
+      "name": "1. King or queen?",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-sel-02",
+      "name": "2. Ice cubes",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-sel-03",
+      "name": "3. What kind of character?",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-sel-04",
+      "name": "4. Speed check",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-sel-05",
+      "name": "5. Odd or even?",
+      "guide": "c05.md",
+      "py": "c05.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-sel-06",
+      "name": "6. Ticket prices",
+      "guide": "c06.md",
+      "py": "c06.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-sel-07",
+      "name": "7. Grades",
+      "guide": "c07.md",
+      "py": "c07.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    }
+  ]
+}

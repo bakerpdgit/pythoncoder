@@ -1,0 +1,653 @@
+{
+  "pg1-seq-01": {
+    "file": "01_sequencing/c01.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg1-seq-02": {
+    "file": "01_sequencing/c02.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg1-seq-03": {
+    "file": "01_sequencing/c03.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg1-seq-04": {
+    "file": "01_sequencing/c04.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "cat",
+        "dog"
+      ],
+      [
+        "up",
+        "down"
+      ]
+    ]
+  },
+  "pg1-seq-05": {
+    "file": "01_sequencing/c05.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg1-data-01": {
+    "file": "02_data_types/c01.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "14"
+      ],
+      [
+        "9"
+      ]
+    ]
+  },
+  "pg1-data-02": {
+    "file": "02_data_types/c02.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "10",
+        "3"
+      ],
+      [
+        "7.5",
+        "2"
+      ]
+    ]
+  },
+  "pg1-data-03": {
+    "file": "02_data_types/c03.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "12.99"
+      ],
+      [
+        "50"
+      ]
+    ]
+  },
+  "pg1-data-04": {
+    "file": "02_data_types/c04.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "3725"
+      ],
+      [
+        "59"
+      ],
+      [
+        "7200"
+      ]
+    ]
+  },
+  "pg1-data-05": {
+    "file": "02_data_types/c05.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "11",
+        "1"
+      ],
+      [
+        "9",
+        "5"
+      ],
+      [
+        "3",
+        "24"
+      ]
+    ]
+  },
+  "pg1-data-06": {
+    "file": "02_data_types/c06.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "100",
+        "3"
+      ],
+      [
+        "250",
+        "10"
+      ]
+    ]
+  },
+  "pg1-data-07": {
+    "file": "02_data_types/c07.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "8",
+        "130"
+      ],
+      [
+        "10",
+        "110"
+      ],
+      [
+        "12",
+        "120"
+      ],
+      [
+        "7",
+        "150"
+      ]
+    ]
+  },
+  "pg1-str-01": {
+    "file": "03_strings/c01.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "Ada",
+        "Lovelace"
+      ],
+      [
+        "Alan",
+        "Turing"
+      ]
+    ]
+  },
+  "pg1-str-02": {
+    "file": "03_strings/c02.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "  sw1a 1aa "
+      ],
+      [
+        "ox1 2jd"
+      ]
+    ]
+  },
+  "pg1-str-03": {
+    "file": "03_strings/c03.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "sam.jones@school.org"
+      ],
+      [
+        "x@y.com"
+      ]
+    ]
+  },
+  "pg1-str-04": {
+    "file": "03_strings/c04.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "Sam,15,10B"
+      ],
+      [
+        "Priya,11,7C"
+      ]
+    ]
+  },
+  "pg1-str-05": {
+    "file": "03_strings/c05.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "A"
+      ],
+      [
+        "H"
+      ]
+    ]
+  },
+  "pg1-str-06": {
+    "file": "03_strings/c06.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "Pencil",
+        "0.5"
+      ],
+      [
+        "Calculator",
+        "12.99"
+      ]
+    ]
+  },
+  "pg1-sel-01": {
+    "file": "04_selection/c01.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "queen"
+      ],
+      [
+        "king"
+      ]
+    ]
+  },
+  "pg1-sel-02": {
+    "file": "04_selection/c02.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "-18"
+      ],
+      [
+        "0"
+      ],
+      [
+        "4"
+      ]
+    ]
+  },
+  "pg1-sel-03": {
+    "file": "04_selection/c03.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "a"
+      ],
+      [
+        "Q"
+      ],
+      [
+        "7"
+      ],
+      [
+        "?"
+      ]
+    ]
+  },
+  "pg1-sel-04": {
+    "file": "04_selection/c04.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "75"
+      ],
+      [
+        "70"
+      ],
+      [
+        "40"
+      ],
+      [
+        "39"
+      ]
+    ]
+  },
+  "pg1-sel-05": {
+    "file": "04_selection/c05.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "12"
+      ],
+      [
+        "7"
+      ],
+      [
+        "seven"
+      ]
+    ]
+  },
+  "pg1-sel-06": {
+    "file": "04_selection/c06.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "4",
+        "monday"
+      ],
+      [
+        "70",
+        "Tuesday"
+      ],
+      [
+        "30",
+        "Tuesday"
+      ],
+      [
+        "30",
+        "friday"
+      ],
+      [
+        "65",
+        "friday"
+      ]
+    ]
+  },
+  "pg1-sel-07": {
+    "file": "04_selection/c07.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "70"
+      ],
+      [
+        "69"
+      ],
+      [
+        "55"
+      ],
+      [
+        "45"
+      ],
+      [
+        "40"
+      ],
+      [
+        "39"
+      ]
+    ]
+  },
+  "pg1-for-01": {
+    "file": "05_for_loops/c01.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg1-for-02": {
+    "file": "05_for_loops/c02.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg1-for-03": {
+    "file": "05_for_loops/c03.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "10"
+      ],
+      [
+        "3"
+      ]
+    ]
+  },
+  "pg1-for-04": {
+    "file": "05_for_loops/c04.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg1-for-05": {
+    "file": "05_for_loops/c05.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "10",
+        "20",
+        "30",
+        "45"
+      ],
+      [
+        "7",
+        "7",
+        "8",
+        "8"
+      ]
+    ]
+  },
+  "pg1-for-06": {
+    "file": "05_for_loops/c06.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "Ada Lovelace met Charles Babbage in London."
+      ],
+      [
+        "no capitals here"
+      ]
+    ]
+  },
+  "pg1-for-07": {
+    "file": "05_for_loops/c07.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "7"
+      ],
+      [
+        "12"
+      ]
+    ]
+  },
+  "pg1-while-01": {
+    "file": "06_while_loops/c01.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "toad",
+        "newt",
+        "frog"
+      ],
+      [
+        "frog"
+      ]
+    ]
+  },
+  "pg1-while-02": {
+    "file": "06_while_loops/c02.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "100"
+      ],
+      [
+        "3"
+      ]
+    ]
+  },
+  "pg1-while-03": {
+    "file": "06_while_loops/c03.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "3",
+        "9",
+        "7"
+      ],
+      [
+        "7"
+      ],
+      [
+        "10",
+        "1",
+        "7"
+      ]
+    ]
+  },
+  "pg1-while-04": {
+    "file": "06_while_loops/c04.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "ten",
+        "1.5",
+        "12"
+      ],
+      [
+        "4"
+      ]
+    ]
+  },
+  "pg1-while-05": {
+    "file": "06_while_loops/c05.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "0",
+        "x",
+        "5"
+      ],
+      [
+        "1"
+      ]
+    ]
+  },
+  "pg1-while-06": {
+    "file": "06_while_loops/c06.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "5",
+        "3",
+        "10",
+        "0"
+      ],
+      [
+        "0"
+      ]
+    ]
+  },
+  "pg1-while-07": {
+    "file": "06_while_loops/c07.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "472"
+      ],
+      [
+        "9"
+      ],
+      [
+        "10001"
+      ]
+    ]
+  },
+  "pg1-nest-01": {
+    "file": "07_nested_loops/c01.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg1-nest-02": {
+    "file": "07_nested_loops/c02.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "4"
+      ],
+      [
+        "1"
+      ]
+    ]
+  },
+  "pg1-nest-03": {
+    "file": "07_nested_loops/c03.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "4",
+        "12",
+        "7",
+        "-1",
+        "10"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  "pg1-nest-04": {
+    "file": "07_nested_loops/c04.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg1-nest-05": {
+    "file": "07_nested_loops/c05.py",
+    "indent": "student",
+    "inputs": [
+      []
+    ]
+  },
+  "pg1-mix-01": {
+    "file": "08_putting_it_together/c01.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "Level"
+      ],
+      [
+        "python"
+      ]
+    ]
+  },
+  "pg1-mix-02": {
+    "file": "08_putting_it_together/c02.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "Programming is fun"
+      ],
+      [
+        "Rhythm"
+      ]
+    ]
+  },
+  "pg1-mix-03": {
+    "file": "08_putting_it_together/c03.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "Secret123"
+      ],
+      [
+        "secret123"
+      ],
+      [
+        "Sec1"
+      ],
+      [
+        "Abcdefg1"
+      ]
+    ]
+  },
+  "pg1-mix-04": {
+    "file": "08_putting_it_together/c04.py",
+    "indent": "student",
+    "inputs": [
+      []
+    ]
+  },
+  "pg1-mix-05": {
+    "file": "08_putting_it_together/c05.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "12.5",
+        "9",
+        "15.25",
+        "-2",
+        "3"
+      ],
+      [
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+      ]
+    ]
+  }
+}

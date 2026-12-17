@@ -1,0 +1,76 @@
+{
+  "name": "6. Looping with while",
+  "id": "pg1-while",
+  "children": [
+    {
+      "id": "pg1-while-01",
+      "name": "1. The password",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-while-02",
+      "name": "2. Keep doubling",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-while-03",
+      "name": "3. Guess my number",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-while-04",
+      "name": "4. Digits only",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-while-05",
+      "name": "5. Validating a range",
+      "guide": "c05.md",
+      "py": "c05.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    },
+    {
+      "id": "pg1-while-06",
+      "name": "6. Adding until zero",
+      "guide": "c06.md",
+      "py": "c06.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-while-07",
+      "name": "7. Adding up digits",
+      "guide": "c07.md",
+      "py": "c07.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    }
+  ]
+}

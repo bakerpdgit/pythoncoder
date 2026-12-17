@@ -1,0 +1,76 @@
+{
+  "name": "2. Data types and operators",
+  "id": "pg1-data",
+  "children": [
+    {
+      "id": "pg1-data-01",
+      "name": "1. Next year's age",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-data-02",
+      "name": "2. Sharing the cost",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-data-03",
+      "name": "3. Adding VAT",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-data-04",
+      "name": "4. Hours, minutes and seconds",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-data-05",
+      "name": "5. Round the clock",
+      "guide": "c05.md",
+      "py": "c05.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-data-06",
+      "name": "6. Compound interest",
+      "guide": "c06.md",
+      "py": "c06.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg1-data-07",
+      "name": "7. Allowed on the ride?",
+      "guide": "c07.md",
+      "py": "c07.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    }
+  ]
+}

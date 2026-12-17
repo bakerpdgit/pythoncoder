@@ -1,0 +1,46 @@
+{
+  "name": "Parsons GCSE 1",
+  "id": "parsons-gcse-1",
+  "children": [
+    {
+      "id": "pg1-seq",
+      "name": "1. Sequencing",
+      "bookLink": "./01_sequencing/book.json"
+    },
+    {
+      "id": "pg1-data",
+      "name": "2. Data types and operators",
+      "bookLink": "./02_data_types/book.json"
+    },
+    {
+      "id": "pg1-str",
+      "name": "3. Strings",
+      "bookLink": "./03_strings/book.json"
+    },
+    {
+      "id": "pg1-sel",
+      "name": "4. Selection",
+      "bookLink": "./04_selection/book.json"
+    },
+    {
+      "id": "pg1-for",
+      "name": "5. Looping with for",
+      "bookLink": "./05_for_loops/book.json"
+    },
+    {
+      "id": "pg1-while",
+      "name": "6. Looping with while",
+      "bookLink": "./06_while_loops/book.json"
+    },
+    {
+      "id": "pg1-nest",
+      "name": "7. Nested loops",
+      "bookLink": "./07_nested_loops/book.json"
+    },
+    {
+      "id": "pg1-mix",
+      "name": "8. Putting it together",
+      "bookLink": "./08_putting_it_together/book.json"
+    }
+  ]
+}
