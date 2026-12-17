@@ -1,0 +1,66 @@
+{
+  "name": "1. Lists",
+  "id": "pg2-list",
+  "children": [
+    {
+      "id": "pg2-list-01",
+      "name": "1. Numbered friends",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-list-02",
+      "name": "2. Favourite flowers",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-list-03",
+      "name": "3. Changing a playlist",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-list-04",
+      "name": "4. Keeping colours in order",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-list-05",
+      "name": "5. No cheese please",
+      "guide": "c05.md",
+      "py": "c05.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-list-06",
+      "name": "6. Removing absences",
+      "guide": "c06.md",
+      "py": "c06.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    }
+  ]
+}

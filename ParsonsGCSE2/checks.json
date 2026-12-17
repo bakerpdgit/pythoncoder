@@ -1,0 +1,488 @@
+{
+  "pg2-list-01": {
+    "file": "01_lists/c01.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-list-02": {
+    "file": "01_lists/c02.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "rose",
+        "tulip",
+        "daisy"
+      ]
+    ]
+  },
+  "pg2-list-03": {
+    "file": "01_lists/c03.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-list-04": {
+    "file": "01_lists/c04.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "orange"
+      ],
+      [
+        "aqua"
+      ],
+      [
+        "zaffre"
+      ]
+    ]
+  },
+  "pg2-list-05": {
+    "file": "01_lists/c05.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-list-06": {
+    "file": "01_lists/c06.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-search-01": {
+    "file": "02_totals_and_searches/c01.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-search-02": {
+    "file": "02_totals_and_searches/c02.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-search-03": {
+    "file": "02_totals_and_searches/c03.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-search-04": {
+    "file": "02_totals_and_searches/c04.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "cat",
+        "dog",
+        "Frog"
+      ],
+      [
+        "mouse"
+      ]
+    ]
+  },
+  "pg2-search-05": {
+    "file": "02_totals_and_searches/c05.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "please",
+        "pea",
+        "Plum",
+        "apple",
+        "pizza"
+      ],
+      [
+        "pen",
+        "tree",
+        "Piano",
+        "pot",
+        "pie"
+      ]
+    ]
+  },
+  "pg2-search-06": {
+    "file": "02_totals_and_searches/c06.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-split-01": {
+    "file": "03_split/c01.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "The cat sat on the mat"
+      ],
+      [
+        "Hello"
+      ]
+    ]
+  },
+  "pg2-split-02": {
+    "file": "03_split/c02.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "eggs",
+        "milk",
+        "bread",
+        ""
+      ],
+      [
+        ""
+      ]
+    ]
+  },
+  "pg2-split-03": {
+    "file": "03_split/c03.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "1.5",
+        "2",
+        "3.25"
+      ]
+    ]
+  },
+  "pg2-split-04": {
+    "file": "03_split/c04.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "Ada,Lovelace,1815,1852"
+      ],
+      [
+        "Alan,Turing,1912,1954"
+      ]
+    ]
+  },
+  "pg2-split-05": {
+    "file": "03_split/c05.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "the quick brown foxes jumped"
+      ],
+      [
+        "a big red cat ran far"
+      ]
+    ]
+  },
+  "pg2-split-06": {
+    "file": "03_split/c06.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "as soon as possible"
+      ],
+      [
+        "Portable Network Graphics"
+      ]
+    ]
+  },
+  "pg2-2d-01": {
+    "file": "04_two_dimensional/c01.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-2d-02": {
+    "file": "04_two_dimensional/c02.py",
+    "indent": "student",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-2d-03": {
+    "file": "04_two_dimensional/c03.py",
+    "indent": "student",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-2d-04": {
+    "file": "04_two_dimensional/c04.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "7b"
+      ],
+      [
+        "7A"
+      ]
+    ]
+  },
+  "pg2-2d-05": {
+    "file": "04_two_dimensional/c05.py",
+    "indent": "student",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-2d-06": {
+    "file": "04_two_dimensional/c06.py",
+    "indent": "student",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-proc-01": {
+    "file": "05_procedures/c01.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-proc-02": {
+    "file": "05_procedures/c02.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-proc-03": {
+    "file": "05_procedures/c03.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-proc-04": {
+    "file": "05_procedures/c04.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-proc-05": {
+    "file": "05_procedures/c05.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "2",
+        "1",
+        "3"
+      ],
+      [
+        "3"
+      ]
+    ]
+  },
+  "pg2-param-01": {
+    "file": "06_parameters/c01.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-param-02": {
+    "file": "06_parameters/c02.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-param-03": {
+    "file": "06_parameters/c03.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-param-04": {
+    "file": "06_parameters/c04.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-param-05": {
+    "file": "06_parameters/c05.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-func-01": {
+    "file": "07_functions/c01.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "3",
+        "4.5"
+      ]
+    ]
+  },
+  "pg2-func-02": {
+    "file": "07_functions/c02.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "abc",
+        "150",
+        "72"
+      ],
+      [
+        "100"
+      ]
+    ]
+  },
+  "pg2-func-03": {
+    "file": "07_functions/c03.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-func-04": {
+    "file": "07_functions/c04.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "80",
+        "75",
+        "90"
+      ],
+      [
+        "60",
+        "55",
+        "35"
+      ],
+      [
+        "30",
+        "40",
+        "20"
+      ]
+    ]
+  },
+  "pg2-func-05": {
+    "file": "07_functions/c05.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "2024"
+      ],
+      [
+        "1900"
+      ],
+      [
+        "2000"
+      ],
+      [
+        "2023"
+      ]
+    ]
+  },
+  "pg2-scope-01": {
+    "file": "08_scope/c01.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-scope-02": {
+    "file": "08_scope/c02.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "21"
+      ],
+      [
+        "5"
+      ]
+    ]
+  },
+  "pg2-scope-03": {
+    "file": "08_scope/c03.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "12.50"
+      ],
+      [
+        "80"
+      ]
+    ]
+  },
+  "pg2-scope-04": {
+    "file": "08_scope/c04.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "Excellence"
+      ],
+      [
+        "banana"
+      ]
+    ]
+  },
+  "pg2-algo-01": {
+    "file": "09_algorithms/c01.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "Cal"
+      ],
+      [
+        "Ali"
+      ],
+      [
+        "Eve"
+      ],
+      [
+        "Zed"
+      ]
+    ]
+  },
+  "pg2-algo-02": {
+    "file": "09_algorithms/c02.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "Ali"
+      ],
+      [
+        "Gus"
+      ],
+      [
+        "Dee"
+      ],
+      [
+        "Bea"
+      ],
+      [
+        "Zed"
+      ],
+      [
+        "Abe"
+      ],
+      [
+        "Cat"
+      ]
+    ]
+  },
+  "pg2-algo-03": {
+    "file": "09_algorithms/c03.py",
+    "indent": "student",
+    "inputs": [
+      []
+    ]
+  },
+  "pg2-algo-04": {
+    "file": "09_algorithms/c04.py",
+    "indent": "student",
+    "inputs": [
+      []
+    ]
+  }
+}

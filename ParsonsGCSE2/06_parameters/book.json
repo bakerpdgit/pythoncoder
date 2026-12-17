@@ -1,0 +1,56 @@
+{
+  "name": "6. Parameters",
+  "id": "pg2-param",
+  "children": [
+    {
+      "id": "pg2-param-01",
+      "name": "1. Say hello",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-param-02",
+      "name": "2. Fish and chips",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-param-03",
+      "name": "3. Rows of stars",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-param-04",
+      "name": "4. There's a hole in my bucket",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-param-05",
+      "name": "5. Drawing boxes",
+      "guide": "c05.md",
+      "py": "c05.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    }
+  ]
+}

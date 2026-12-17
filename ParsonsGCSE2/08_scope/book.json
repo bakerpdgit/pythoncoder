@@ -1,0 +1,46 @@
+{
+  "name": "8. Local and global variables",
+  "id": "pg2-scope",
+  "children": [
+    {
+      "id": "pg2-scope-01",
+      "name": "1. Keeping the score",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-scope-02",
+      "name": "2. Same name, different variable",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-scope-03",
+      "name": "3. Adding VAT",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-scope-04",
+      "name": "4. Counting a letter",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    }
+  ]
+}

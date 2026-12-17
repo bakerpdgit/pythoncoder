@@ -1,0 +1,56 @@
+{
+  "name": "7. Functions",
+  "id": "pg2-func",
+  "children": [
+    {
+      "id": "pg2-func-01",
+      "name": "1. Area of a rectangle",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-func-02",
+      "name": "2. A valid mark",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-func-03",
+      "name": "3. A temperature table",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-func-04",
+      "name": "4. Average and grade",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    },
+    {
+      "id": "pg2-func-05",
+      "name": "5. Leap years",
+      "guide": "c05.md",
+      "py": "c05.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    }
+  ]
+}

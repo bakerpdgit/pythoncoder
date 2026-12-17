@@ -1,0 +1,51 @@
+{
+  "name": "Parsons GCSE 2",
+  "id": "parsons-gcse-2",
+  "children": [
+    {
+      "id": "pg2-list",
+      "name": "1. Lists",
+      "bookLink": "./01_lists/book.json"
+    },
+    {
+      "id": "pg2-search",
+      "name": "2. Totals and searches",
+      "bookLink": "./02_totals_and_searches/book.json"
+    },
+    {
+      "id": "pg2-split",
+      "name": "3. Lists of strings and split",
+      "bookLink": "./03_split/book.json"
+    },
+    {
+      "id": "pg2-2d",
+      "name": "4. Two-dimensional lists",
+      "bookLink": "./04_two_dimensional/book.json"
+    },
+    {
+      "id": "pg2-proc",
+      "name": "5. Procedures",
+      "bookLink": "./05_procedures/book.json"
+    },
+    {
+      "id": "pg2-param",
+      "name": "6. Parameters",
+      "bookLink": "./06_parameters/book.json"
+    },
+    {
+      "id": "pg2-func",
+      "name": "7. Functions",
+      "bookLink": "./07_functions/book.json"
+    },
+    {
+      "id": "pg2-scope",
+      "name": "8. Local and global variables",
+      "bookLink": "./08_scope/book.json"
+    },
+    {
+      "id": "pg2-algo",
+      "name": "9. Standard algorithms",
+      "bookLink": "./09_algorithms/book.json"
+    }
+  ]
+}

@@ -205,7 +205,7 @@ describe.each(BOOKS)('%s', bookName => {
     const source = readFileSync(resolve(p.dir, p.challenge.py!), 'utf8')
     const problem = parseParsonsSource(source, { indent: p.challenge.parsons?.indent })
     expect(problem.blocks.length).toBeGreaterThan(0)
-    expect(parsonsSummary(problem).warnings).toEqual([])
+    expect(parsonsSummary(problem).warnings, parsonsSummary(problem).warnings.join(' | ')).toEqual([])
     expect(gradeParsons(problem, solved(problem)).success).toBe(true)
     for (const line of source.split('\n')) {
       const code = blankStrings(line.replace(/\s*#.*$/, ''))
@@ -227,6 +227,6 @@ describe.each(BOOKS)('%s', bookName => {
         check.inputs)
       for (const r of expected) expect(r.startsWith('OK ') && !r.endsWith('LEFTOVER'), r).toBe(true)
       const same = variants.filter((_v, i) => results[i].every((r, k) => r === expected[k])).map(v => v.what)
-      expect(same, 'these also work, so the puzzle has more than one answer').toEqual([])
+      expect(same, 'these also work, so the puzzle has more than one answer: ' + same.join(' | ')).toEqual([])
     }, 60_000)
 })

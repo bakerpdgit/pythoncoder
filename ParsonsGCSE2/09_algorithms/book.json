@@ -1,0 +1,46 @@
+{
+  "name": "9. Standard algorithms",
+  "id": "pg2-algo",
+  "children": [
+    {
+      "id": "pg2-algo-01",
+      "name": "1. Linear search",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    },
+    {
+      "id": "pg2-algo-02",
+      "name": "2. Binary search",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    },
+    {
+      "id": "pg2-algo-03",
+      "name": "3. Bubble sort",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    },
+    {
+      "id": "pg2-algo-04",
+      "name": "4. Merging two lists",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    }
+  ]
+}

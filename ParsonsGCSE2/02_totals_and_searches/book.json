@@ -1,0 +1,66 @@
+{
+  "name": "2. Totals and searches",
+  "id": "pg2-search",
+  "children": [
+    {
+      "id": "pg2-search-01",
+      "name": "1. Total and average",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-search-02",
+      "name": "2. Who is tallest?",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-search-03",
+      "name": "3. Below freezing",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-search-04",
+      "name": "4. Guess my pet",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    },
+    {
+      "id": "pg2-search-05",
+      "name": "5. Melissa's words",
+      "guide": "c05.md",
+      "py": "c05.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-search-06",
+      "name": "6. Who passed?",
+      "guide": "c06.md",
+      "py": "c06.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    }
+  ]
+}

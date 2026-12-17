@@ -1,0 +1,56 @@
+{
+  "name": "5. Procedures",
+  "id": "pg2-proc",
+  "children": [
+    {
+      "id": "pg2-proc-01",
+      "name": "1. Triangles",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-proc-02",
+      "name": "2. Head, shoulders, knees and toes",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-proc-03",
+      "name": "3. 3, 2, 1, go!",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-proc-04",
+      "name": "4. The letter I",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg2-proc-05",
+      "name": "5. A menu",
+      "guide": "c05.md",
+      "py": "c05.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    }
+  ]
+}
