@@ -1002,12 +1002,16 @@ def transcript(program, inputs):
 
 
 def unwrap(md):
-    """One line per paragraph, no blockquote markers: Coder's guide renderer
-    turns every newline inside a paragraph into a line break."""
+    """One line per paragraph: Coder's guide renderer turns a newline inside an
+    ordinary paragraph into a line break. A quote block (every line starting
+    `>`) stays a quote, also written as one line."""
     paras = []
     for para in re.split(r"\n\s*\n", md.strip()):
-        lines = [re.sub(r"^>\s?", "", l).strip() for l in para.split("\n")]
-        paras.append(" ".join(l for l in lines if l))
+        raw = [l.strip() for l in para.split("\n") if l.strip()]
+        quoted = all(l.startswith(">") for l in raw)
+        lines = [re.sub(r"^>\s?", "", l).strip() for l in raw]
+        text = " ".join(l for l in lines if l)
+        paras.append("> " + text if quoted else text)
     return "\n\n".join(paras)
 
 

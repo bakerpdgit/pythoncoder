@@ -4163,6 +4163,7 @@ export default function App() {
         error: feedback.success ? undefined : feedback.messages.join(' '),
         reqResults: [],
       }],
+      reasons: feedback.success ? undefined : feedback.messages,
     })
     if (feedback.success && bookNavState && activeBookChallengeRef.current) {
       if (isBookEditMode) {

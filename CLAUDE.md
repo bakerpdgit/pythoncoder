@@ -1037,8 +1037,9 @@ https, isolated but no SharedArrayBuffer, a WebKit tab with no service worker
   `utils/bookLoader.ts`): it stays *in* the filesystem, just out of the file
   browser, or the student would be looking at the answer in order.
 - Submit has no tester worker: `submitParsons` grades in-process and writes one
-  synthetic `TestCaseResult` with `reveal: false`, so `TestResultsBar` shows only
-  pass/fail. The real feedback (messages and per-line tints) is in the view.
+  synthetic `TestCaseResult` with `reveal: false`, plus the grader's messages as
+  `reasons`, so `TestResultsBar` shows ✗ *Not correct:* and the first reason.
+  The full feedback (every message, per-line tints and ✗s) is in the view.
   Ticks go through `persistCompletion`, which is why `isTaskChallenge` accepts a
   challenge with no `tests`.
 - `isParsonsChallenge` is gated on the *parsed problem*, not just
@@ -1056,7 +1057,14 @@ https, isolated but no SharedArrayBuffer, a WebKit tab with no service worker
   answer: no single-line move, re-indent, or distractor swap may print the
   same as the answer on the inputs in the book's `checks.json`.
 - Guides are written one line per paragraph: BookPanel's renderer turns a
-  newline inside a paragraph into `<br>` and has no blockquotes or lists.
+  newline inside an ordinary paragraph into `<br>`, and has no lists. Notes are
+  `>` quote blocks (`renderQuote`: a segment whose every line starts with
+  `>`; its lines join with spaces as markdown wraps them, and a bare `>` line
+  starts a new paragraph inside it).
+- A kept distractor is flagged `notNeeded`: a red ✗ beside the line, and its
+  own message naming how many lines do not belong, instead of js-parsons'
+  generic "wrong, or in wrong order". Submit's results bar shows the first
+  message (`OverallTestResult.reasons`) beside its ✗.
 
 #### Authoring a puzzle in the book editor
 

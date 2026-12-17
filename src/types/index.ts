@@ -435,6 +435,9 @@ export interface TestCaseResult {
 export interface OverallTestResult {
   allPassed: boolean
   results: TestCaseResult[]
+  /** Why it failed, in words, shown beside the summary: what a Parsons puzzle
+   *  has instead of test cases to show. */
+  reasons?: string[]
 }
 
 export type BookChild = BookRef | BookChallenge

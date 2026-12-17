@@ -117,6 +117,10 @@ test('a given-indentation puzzle with two blocks: arrange, hide, Submit, Run', a
   // Kept, the distractor fails the puzzle and is flagged.
   await submit(page)
   await expect(page.locator('.parsons-view')).toContainText('too many code fragments')
+  // The kept line is marked ✗, and the results bar gives the reason beside its own ✗.
+  await expect(row(page, 'p5').getByLabel('Does not belong')).toBeVisible()
+  await expect(page.getByText('Not correct:')).toBeVisible()
+  await expect(page.getByText(/does not belong\. Hide it with the eye button/).first()).toBeVisible()
 
   // Hidden, a line leaves its block for the list below the program, unnumbered.
   await row(page, 'p5').focus()

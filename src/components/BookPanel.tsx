@@ -93,6 +93,27 @@ export function renderTable(block: string): string | null {
     + `<tbody>${body}</tbody></table></div>`
 }
 
+/**
+ * A markdown quote block: every line of the segment starts with `>` (already
+ * escaped to `&gt;` by the time this runs). A line that is only `>` separates
+ * paragraphs inside the quote. Lines within a paragraph join with a space, as
+ * markdown wraps them, so a long note can be written across several `> ` lines.
+ * Returns null when the segment is not a quote.
+ */
+export function renderQuote(block: string): string | null {
+  const lines = block.split('\n').map(l => l.trim())
+  if (lines.length === 0 || !lines.every(l => l.startsWith('&gt;'))) return null
+  const paragraphs: string[][] = [[]]
+  for (const line of lines) {
+    const text = line.replace(/^&gt;\s?/, '').trim()
+    if (text === '') { if (paragraphs[paragraphs.length - 1].length > 0) paragraphs.push([]) }
+    else paragraphs[paragraphs.length - 1].push(text)
+  }
+  const body = paragraphs.filter(p => p.length > 0)
+    .map(p => `<p class="my-1 leading-relaxed">${p.join(' ')}</p>`).join('')
+  return `<blockquote class="book-quote my-3 rounded-r border-l-4 border-sky-500/60 bg-sky-500/10 px-3 py-1.5">${body}</blockquote>`
+}
+
 function renderMarkdown(md: string, previewSvg: string | null, previewLoading: boolean): string {
   const codeBlocks: string[] = []
   const inlineCodes: string[] = []
@@ -128,10 +149,13 @@ function renderMarkdown(md: string, previewSvg: string | null, previewLoading: b
     const s = seg.trim()
     if (!s) continue
     const table = s.startsWith('|') ? renderTable(s) : null
+    const quote = s.startsWith('&gt;') ? renderQuote(s) : null
     if (s.startsWith('<h') || s.startsWith('\x00B') || s.startsWith('\x00TP')) {
       parts.push(s.replace(/\n/g, ' '))
     } else if (table) {
       parts.push(table)
+    } else if (quote) {
+      parts.push(quote)
     } else {
       parts.push(`<p class="mb-3 leading-relaxed">${s.replace(/\n/g, '<br>')}</p>`)
     }

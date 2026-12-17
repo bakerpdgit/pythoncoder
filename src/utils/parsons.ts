@@ -86,7 +86,9 @@ export interface ParsonsArrangement {
   blocks: Record<string, ParsonsBlockArrangement>
 }
 
-export type ParsonsFlag = 'correct' | 'incorrectPosition' | 'incorrectIndent'
+/** `notNeeded`: a line kept in the program that the answer does not have at all
+ *  (a distractor, or a spare copy of a line). */
+export type ParsonsFlag = 'correct' | 'incorrectPosition' | 'incorrectIndent' | 'notNeeded'
 
 export interface ParsonsFeedback {
   success: boolean
@@ -107,6 +109,9 @@ export const PARSONS_MESSAGES = {
     'Code fragments in your program are wrong, or in wrong order. This can be fixed by moving, removing, or replacing highlighted fragments.',
   linesMissing: () => 'Your program has too few code fragments.',
   linesTooMany: () => 'Your program has too many code fragments.',
+  /** Coder's own: says which lines are surplus and what to do about them. */
+  notNeeded: (n: number) =>
+    `Your program has too many code fragments: ${n === 1 ? 'the line marked ✗ does' : `the ${n} lines marked ✗ do`} not belong. Hide ${n === 1 ? 'it' : 'them'} with the eye button.`,
   blockStructure: (n: number) =>
     `The highlighted fragment ${n} belongs to a wrong block (i.e. indentation).`,
 }
@@ -447,6 +452,7 @@ function gradeLines(model: GradedLine[], student: GradedLine[], checkIndent: boo
   const lastFound: Record<string, number> = {}
   const positions: Array<{ id: string; position: number; ignore: boolean }> = []
   let wrongOrder = false
+  let notNeeded = 0
 
   for (const line of student) {
     const from = lastFound[line.key] !== undefined ? lastFound[line.key] + 1 : 0
@@ -461,8 +467,8 @@ function gradeLines(model: GradedLine[], student: GradedLine[], checkIndent: boo
       // A duplicate of a solution line: the LIS pass sorts out which copy stays.
       positions.push({ id: line.id, position: lastFound[line.key], ignore: false })
     } else {
-      wrongOrder = true
-      flags[line.id] = 'incorrectPosition'
+      notNeeded += 1
+      flags[line.id] = 'notNeeded'
       positions.push({ id: line.id, position: -1, ignore: true })
     }
   }
@@ -473,9 +479,12 @@ function gradeLines(model: GradedLine[], student: GradedLine[], checkIndent: boo
     flags[considered[idx].id] = 'incorrectPosition'
   }
 
+  if (notNeeded > 0) messages.push(PARSONS_MESSAGES.notNeeded(notNeeded))
   if (wrongOrder) messages.push(PARSONS_MESSAGES.order())
 
-  if (model.length < student.length) messages.push(PARSONS_MESSAGES.linesTooMany())
+  // Surplus lines that are not distractors (a spare copy of an answer line) are
+  // only counted; the distractors have already been named above.
+  if (notNeeded === 0 && model.length < student.length) messages.push(PARSONS_MESSAGES.linesTooMany())
   else if (model.length > student.length) messages.push(PARSONS_MESSAGES.linesMissing())
 
   if (messages.length === 0) {

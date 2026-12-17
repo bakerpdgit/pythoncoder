@@ -222,8 +222,22 @@ describe('gradeParsons', () => {
     a.blocks.b0.removed = []
     const f = gradeParsons(p, a)
     expect(f.success).toBe(false)
-    expect(f.flags.p4).toBe('incorrectPosition')
-    expect(f.messages).toContain('Your program has too many code fragments.')
+    expect(f.flags.p4).toBe('notNeeded')
+    // In order otherwise, so the only complaint is the line that does not belong.
+    expect(f.messages).toEqual([
+      'Your program has too many code fragments: the line marked ✗ does not belong. Hide it with the eye button.',
+    ])
+  })
+
+  it('counts every kept distractor', () => {
+    const p = parseParsonsSource('a = 1\nb = 2\nc = 3 #distractor\nd = 4 #distractor\n')
+    const a = solved(p)
+    a.blocks.b0.removed = []
+    const f = gradeParsons(p, a)
+    expect(f.messages).toEqual([
+      'Your program has too many code fragments: the 2 lines marked ✗ do not belong. Hide them with the eye button.',
+    ])
+    expect(Object.values(f.flags).filter(flag => flag === 'notNeeded')).toHaveLength(2)
   })
 
   it('counts a struck-out answer line as missing', () => {

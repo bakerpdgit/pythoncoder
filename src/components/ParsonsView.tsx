@@ -367,15 +367,22 @@ export function ParsonsView({
 
   const flagClass = (id: string) => {
     switch (feedback?.flags[id]) {
-      case 'incorrectPosition': return 'bg-red-500/15 ring-1 ring-inset ring-red-500/60'
+      case 'incorrectPosition':
+      case 'notNeeded': return 'bg-red-500/15 ring-1 ring-inset ring-red-500/60'
       case 'incorrectIndent': return 'bg-amber-500/15 ring-1 ring-inset ring-amber-500/60'
       case 'correct': return 'bg-emerald-500/10'
       default: return ''
     }
   }
 
-  const lineNumberCell = (n: number | null) => (
-    <div className="w-10 flex-shrink-0 select-none pr-2 text-right text-slate-600">{n ?? ''}</div>
+  const lineNumberCell = (n: number | null, notNeeded = false) => (
+    <div className="flex w-10 flex-shrink-0 select-none items-start justify-end gap-1 pr-2 text-right text-slate-600">
+      {notNeeded && (
+        <span className="font-sans font-bold text-red-400" title="This line does not belong: hide it with the eye button"
+          aria-label="Does not belong">✗</span>
+      )}
+      {n ?? ''}
+    </div>
   )
 
   /** The code, after the separator that divides it from the controls. */
@@ -411,7 +418,7 @@ export function ParsonsView({
           disabled || hidden ? 'cursor-default' : 'cursor-grab hover:bg-slate-500/10'
         } ${activeKey === row.key ? 'parsons-active-line' : hidden ? '' : flagClass(row.key)}`}
       >
-        {lineNumberCell(row.lineNumber)}
+        {lineNumberCell(row.lineNumber, !hidden && activeKey !== row.key && feedback?.flags[row.key] === 'notNeeded')}
         <div className={`${controlsWidth} flex flex-shrink-0 items-start text-[11px]`}>
           <div className={`flex h-[1.6em] w-5 flex-shrink-0 select-none items-center justify-center ${hidden ? 'text-transparent' : 'text-slate-500 group-hover:text-sky-300'}`}
             aria-hidden="true" title={hidden ? undefined : 'Drag to move this line'}>⠿</div>

@@ -198,8 +198,13 @@ export function TestResultsBar({ result, isRunning, status, onClose }: Props) {
               {allPassed ? <PassIcon size={15} /> : <FailIcon size={15} />}
             </div>
             <span className={`text-xs font-semibold flex-shrink-0 ${allPassed ? 'text-emerald-400' : 'text-red-400'}`}>
-              {allPassed ? 'All passed' : `${passed}/${total} passed`}
+              {allPassed ? 'All passed' : result?.reasons?.length && !hasRevealable ? 'Not correct:' : `${passed}/${total} passed`}
             </span>
+            {!allPassed && !hasRevealable && result?.reasons?.length ? (
+              <span className="text-xs text-red-300 flex-1 truncate" title={result.reasons.join('\n')}>
+                {result.reasons[0]}
+              </span>
+            ) : null}
             {hasRevealable && (
               <button type="button"
                 onClick={() => setShowTable(o => !o)}
@@ -207,7 +212,7 @@ export function TestResultsBar({ result, isRunning, status, onClose }: Props) {
                 {showTable ? 'Hide test cases' : 'Show test cases'}
               </button>
             )}
-            {!hasRevealable && <span className="flex-1" />}
+            {!hasRevealable && !(!allPassed && result?.reasons?.length) && <span className="flex-1" />}
           </>
         )}
         <button type="button" onClick={() => { setShowTable(false); onClose() }}
