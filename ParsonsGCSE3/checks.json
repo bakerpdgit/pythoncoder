@@ -1,0 +1,343 @@
+{
+  "pg3-math-01": {
+    "file": "01_math/c01.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "5",
+        "2.5"
+      ],
+      [
+        "4",
+        "3"
+      ],
+      [
+        "6",
+        "2.8"
+      ]
+    ]
+  },
+  "pg3-math-02": {
+    "file": "01_math/c02.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "20"
+      ],
+      [
+        "18"
+      ],
+      [
+        "5"
+      ]
+    ]
+  },
+  "pg3-math-03": {
+    "file": "01_math/c03.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "3"
+      ],
+      [
+        "0.5"
+      ]
+    ]
+  },
+  "pg3-math-04": {
+    "file": "01_math/c04.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "3",
+        "4"
+      ],
+      [
+        "5",
+        "7"
+      ]
+    ]
+  },
+  "pg3-math-05": {
+    "file": "01_math/c05.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "40"
+      ],
+      [
+        "32"
+      ],
+      [
+        "1"
+      ]
+    ]
+  },
+  "pg3-random-01": {
+    "file": "02_random/c01.py",
+    "indent": "student",
+    "inputs": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  "pg3-random-02": {
+    "file": "02_random/c02.py",
+    "indent": "student",
+    "inputs": [
+      [],
+      [],
+      []
+    ]
+  },
+  "pg3-random-03": {
+    "file": "02_random/c03.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "10",
+        "18",
+        "14"
+      ],
+      [
+        "5",
+        "2"
+      ],
+      [
+        "17"
+      ]
+    ]
+  },
+  "pg3-random-04": {
+    "file": "02_random/c04.py",
+    "indent": "given",
+    "inputs": [
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  "pg3-random-05": {
+    "file": "02_random/c05.py",
+    "indent": "student",
+    "inputs": [
+      [],
+      []
+    ]
+  },
+  "pg3-time-01": {
+    "file": "03_time/c01.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg3-time-02": {
+    "file": "03_time/c02.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg3-time-03": {
+    "file": "03_time/c03.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "Programming is fun"
+      ]
+    ]
+  },
+  "pg3-turtle-01": {
+    "file": "04_turtle/c01.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg3-turtle-02": {
+    "file": "04_turtle/c02.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg3-turtle-03": {
+    "file": "04_turtle/c03.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "5"
+      ],
+      [
+        "8"
+      ]
+    ]
+  },
+  "pg3-turtle-04": {
+    "file": "04_turtle/c04.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg3-turtle-05": {
+    "file": "04_turtle/c05.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg3-turtle-06": {
+    "file": "04_turtle/c06.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg3-turtle-07": {
+    "file": "04_turtle/c07.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg3-read-01": {
+    "file": "05_reading_files/c01.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ],
+    "files": [
+      "names.txt"
+    ]
+  },
+  "pg3-read-02": {
+    "file": "05_reading_files/c02.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ],
+    "files": [
+      "scores.txt"
+    ]
+  },
+  "pg3-read-03": {
+    "file": "05_reading_files/c03.py",
+    "indent": "student",
+    "inputs": [
+      []
+    ],
+    "files": [
+      "scores.txt"
+    ]
+  },
+  "pg3-read-04": {
+    "file": "05_reading_files/c04.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ],
+    "files": [
+      "scores.txt"
+    ]
+  },
+  "pg3-read-05": {
+    "file": "05_reading_files/c05.py",
+    "indent": "student",
+    "inputs": [
+      []
+    ],
+    "files": [
+      "scores.txt"
+    ]
+  },
+  "pg3-read-06": {
+    "file": "05_reading_files/c06.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "Chen"
+      ],
+      [
+        "Zara"
+      ],
+      [
+        "Ayesha"
+      ]
+    ],
+    "files": [
+      "scores.txt"
+    ]
+  },
+  "pg3-write-01": {
+    "file": "06_writing_files/c01.py",
+    "indent": "given",
+    "inputs": [
+      []
+    ]
+  },
+  "pg3-write-02": {
+    "file": "06_writing_files/c02.py",
+    "indent": "given",
+    "inputs": [
+      [
+        "Wednesday",
+        "4.5"
+      ]
+    ],
+    "files": [
+      "log.txt"
+    ]
+  },
+  "pg3-write-03": {
+    "file": "06_writing_files/c03.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "Kai",
+        "Lola",
+        "Mo"
+      ]
+    ]
+  },
+  "pg3-write-04": {
+    "file": "06_writing_files/c04.py",
+    "indent": "student",
+    "inputs": [
+      []
+    ],
+    "files": [
+      "scores.txt"
+    ]
+  },
+  "pg3-write-05": {
+    "file": "06_writing_files/c05.py",
+    "indent": "student",
+    "inputs": [
+      [
+        "700"
+      ],
+      [
+        "990"
+      ],
+      [
+        "100"
+      ]
+    ],
+    "files": [
+      "highscores.txt"
+    ]
+  }
+}

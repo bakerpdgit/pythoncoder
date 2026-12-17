@@ -8,7 +8,7 @@ once. They go in the Learning menu straight after Tutorial 4.
 | --- | --- | --- |
 | Parsons GCSE 1 | sequencing, data types, strings, selection, `for`, `while`, nested loops, mixed problems | **built** |
 | Parsons GCSE 2 | lists (1D and 2D), procedures, parameters, functions, scope, standard algorithms | **built** |
-| Parsons GCSE 3 | `math`, `random`, `time`, `turtle`; reading and writing files | planned |
+| Parsons GCSE 3 | `math`, `random`, `time`, `turtle`; reading and writing files | **built** |
 | Parsons GCSE 4 | full Edexcel-style "rearrange the lines" exam questions | planned |
 
 ## House rules for all four books (from the PLS)
@@ -156,7 +156,7 @@ locals being separate from the main program's variables, reading a global
 constant, and getting values out with `return`. Where the old puzzles needed
 "define this one first", the helper procedure is now fixed.
 
-## Parsons GCSE 3: libraries and files (planned)
+## Parsons GCSE 3: libraries and files (built)
 
 1. **math**: `ceil floor sqrt pi`, e.g. paint tins needed, circle area,
    Pythagoras.
@@ -173,6 +173,22 @@ constant, and getting values out with `return`. Where the old puzzles needed
 6. **Writing files**: `"w"` and `"a"` modes, `write` with `"\n"`,
    `writelines`, `close`; saving a high-score table, appending a log, and
    filtering one file into another.
+
+As built (`*` from Python Sponge):
+
+| Section | Puzzles |
+| --- | --- |
+| 1. The math library | Tins of paint, Packing eggs, Circles, Pythagoras, Minibuses |
+| 2. The random library | Rolling two dice, Tossing a coin, Guess my number, Team captain, Counting rolls |
+| 3. The time library | Countdown, Traffic lights, Typewriter |
+| 4. Turtle graphics | A triangle*, A square and a triangle*, Any polygon, A row of squares, Filled shapes, A rainbow, A star |
+| 5. Reading files | Reading every line, Adding up scores, One line at a time, All the lines at once, The top scorer, Looking someone up |
+| 6. Writing files | Saving a shopping list, A running log, Writing all the lines, Passes only, A high-score table |
+
+The old turtle puzzles' `$$toggle` choices are now distractors. Each turtle
+guide shows the answer's drawing through Coder's turtle preview, and each
+data file is listed in the guide and mounted beside the puzzle. Guides show
+what a writing program leaves in its file afterwards.
 
 ## Parsons GCSE 4: exam-style questions (planned)
 

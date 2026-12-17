@@ -1,0 +1,195 @@
+{
+  "name": "4. Turtle graphics",
+  "id": "pg3-turtle",
+  "children": [
+    {
+      "id": "pg3-turtle-01",
+      "name": "1. A triangle",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      },
+      "tests": [
+        {
+          "in": [],
+          "out": [
+            {
+              "typ": "t",
+              "filename": "c01_drawing.py"
+            }
+          ]
+        }
+      ],
+      "additionalFiles": [
+        {
+          "filename": "c01_drawing.py",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "pg3-turtle-02",
+      "name": "2. A square and a triangle",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      },
+      "tests": [
+        {
+          "in": [],
+          "out": [
+            {
+              "typ": "t",
+              "filename": "c02_drawing.py"
+            }
+          ]
+        }
+      ],
+      "additionalFiles": [
+        {
+          "filename": "c02_drawing.py",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "pg3-turtle-03",
+      "name": "3. Any polygon",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      },
+      "tests": [
+        {
+          "in": [],
+          "out": [
+            {
+              "typ": "t",
+              "filename": "c03_drawing.py"
+            }
+          ]
+        }
+      ],
+      "additionalFiles": [
+        {
+          "filename": "c03_drawing.py",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "pg3-turtle-04",
+      "name": "4. A row of squares",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      },
+      "tests": [
+        {
+          "in": [],
+          "out": [
+            {
+              "typ": "t",
+              "filename": "c04_drawing.py"
+            }
+          ]
+        }
+      ],
+      "additionalFiles": [
+        {
+          "filename": "c04_drawing.py",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "pg3-turtle-05",
+      "name": "5. Filled shapes",
+      "guide": "c05.md",
+      "py": "c05.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      },
+      "tests": [
+        {
+          "in": [],
+          "out": [
+            {
+              "typ": "t",
+              "filename": "c05_drawing.py"
+            }
+          ]
+        }
+      ],
+      "additionalFiles": [
+        {
+          "filename": "c05_drawing.py",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "pg3-turtle-06",
+      "name": "6. A rainbow",
+      "guide": "c06.md",
+      "py": "c06.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      },
+      "tests": [
+        {
+          "in": [],
+          "out": [
+            {
+              "typ": "t",
+              "filename": "c06_drawing.py"
+            }
+          ]
+        }
+      ],
+      "additionalFiles": [
+        {
+          "filename": "c06_drawing.py",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "pg3-turtle-07",
+      "name": "7. A star",
+      "guide": "c07.md",
+      "py": "c07.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      },
+      "tests": [
+        {
+          "in": [],
+          "out": [
+            {
+              "typ": "t",
+              "filename": "c07_drawing.py"
+            }
+          ]
+        }
+      ],
+      "additionalFiles": [
+        {
+          "filename": "c07_drawing.py",
+          "visible": false
+        }
+      ]
+    }
+  ]
+}

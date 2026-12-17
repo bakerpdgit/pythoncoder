@@ -976,7 +976,9 @@ https, isolated but no SharedArrayBuffer, a WebKit tab with no service worker
     `# end` runs to the end of the file, and a file with no markers is one block.
     Markers match `^\s*#\s*(start|end)\b`, so `# starting values` is code, not a
     marker (Sponge's prefix match took it);
-  - a two-character backslash-n inside a line makes one multi-line fragment;
+  - a two-character backslash-n inside a line makes one multi-line fragment —
+    outside a string literal only (`splitAtLineBreaks`), so
+    `file.write(line + "\n")` stays one line;
   - blank lines inside a block are dropped.
 - **Indentation is the teacher's choice**: `"parsons": { "indent": "given" | "student" }`.
   When it is absent it is `"student"`, as in Sponge, so old puzzles are not made
@@ -1048,7 +1050,7 @@ https, isolated but no SharedArrayBuffer, a WebKit tab with no service worker
 
 #### The Parsons GCSE books
 
-- `ParsonsGCSE1/` and `ParsonsGCSE2/` (and later 3–4; plan in
+- `ParsonsGCSE1/`, `ParsonsGCSE2/` and `ParsonsGCSE3/` (and later 4; plan in
   `ParsonsGCSE1/PLAN.md`) are shipped Parsons books kept inside the Edexcel
   GCSE Programming Language Subset: no f-strings, `break`, `+=`, `in` as a
   test, negative indexes, `global`, or `print` of more than one item. Each is
@@ -1058,7 +1060,18 @@ https, isolated but no SharedArrayBuffer, a WebKit tab with no service worker
 - `parsonsGcseBooks.test.ts` checks every `ParsonsGCSE*` book. It enforces
   those PLS rules, and under native Python it proves each puzzle has one
   answer: no single-line move, re-indent, or distractor swap may print the
-  same as the answer on the inputs in the book's `checks.json`.
+  same as the answer on the inputs in the book's `checks.json`. Each run is
+  seeded (`random`), records `time.sleep()` as a pause, works in a fresh
+  folder holding the puzzle's data files (and compares every file there
+  afterwards), and draws with `scripts/parsons_gcse_turtle.py`, a stand-in
+  turtle that reduces a drawing to its lines and fills — so two arrangements
+  that draw the same picture count as the same answer. The seeding cannot
+  see two independent `randint()` lines being swapped, so those are kept
+  fixed by hand.
+- A turtle puzzle carries a `t` test naming a hidden `cNN_drawing.py` (the
+  answer without markers or distractors) purely so `![…](turtlepreview)` in
+  its guide shows the drawing; Submit grades a Parsons puzzle itself and never
+  runs it. Data files are ordinary visible `additionalFiles`.
 - Guides are written one line per paragraph: BookPanel's renderer turns a
   newline inside an ordinary paragraph into `<br>`, and has no lists. Notes are
   `>` quote blocks (`renderQuote`: a segment whose every line starts with

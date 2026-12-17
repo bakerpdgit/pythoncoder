@@ -25,27 +25,42 @@ const ROOT = resolve(__dirname, '../..')
 const BOOKS = readdirSync(ROOT).filter(name => /^ParsonsGCSE\d+$/.test(name)).sort()
 const pythonAvailable = spawnSync('python', ['--version']).status === 0
 
-interface Check { file: string; indent: ParsonsIndentMode; inputs: string[][] }
+interface Check { file: string; indent: ParsonsIndentMode; inputs: string[][]; files?: string[] }
+
+// Book 3's turtle, drawn as a list of lines and fills rather than on screen.
+const FAKE_TURTLE = readFileSync(resolve(__dirname, '../../scripts/parsons_gcse_turtle.py'), 'utf8')
 
 // Runs each program on each input list. input() echoes nothing (the transcript
 // is not what is compared); running out of input, an error, or more than
-// 200,000 traced lines (an endless loop) each give a distinct result.
+// 200,000 traced lines (an endless loop) each give a distinct result. Each run
+// also has: random seeded by which input list it is; time.sleep() written into
+// the output as a pause (where a program waits is something the student sees);
+// the puzzle's data files in a fresh working directory, every file there
+// afterwards added to the result; and what the turtle drew, as lines and fills.
 const HARNESS = String.raw`
-import io, json, sys
+import gc, io, json, os, random, shutil, sys, tempfile, time, types
 job = json.load(sys.stdin)
+turtle = types.ModuleType("turtle")
+exec(job["turtle"], turtle.__dict__)
+sys.modules["turtle"] = turtle
 
 class Limit(Exception):
     pass
 
-def run(program, inputs):
+def run(program, inputs, number):
     feed = list(inputs)
     out = io.StringIO()
     count = [0]
-    def fake_input(prompt=""):
-        out.write(prompt)
-        if not feed:
-            raise EOFError("out of input")
-        return feed.pop(0)
+    turtle.clear_drawing()
+    random.seed(1000 + number)
+    time.sleep = lambda seconds: out.write("[pause " + str(seconds) + "]\n")
+    work = tempfile.mkdtemp()
+    for name, text in job["files"].items():
+        with open(os.path.join(work, name), "w", newline="") as f:
+            f.write(text)
+    home = os.getcwd()
+    os.chdir(work)
+    scope = {"input": fake_input_for(feed, out), "__name__": "__main__"}
     def tracer(frame, event, arg):
         if event == "line":
             count[0] += 1
@@ -57,23 +72,43 @@ def run(program, inputs):
     try:
         code = compile(program, "puzzle.py", "exec")
         sys.settrace(tracer)
-        exec(code, {"input": fake_input, "__name__": "__main__"})
+        exec(code, scope)
         result = "OK " + out.getvalue()
     except BaseException as e:
         result = "ERR " + type(e).__name__ + " " + out.getvalue()
     finally:
         sys.settrace(None)
         sys.stdout = real
+    # Read before the program's variables go: a file it never closed has not
+    # been written yet.
+    for name in sorted(os.listdir(work)):
+        with open(os.path.join(work, name), newline="") as f:
+            result += " FILE " + name + ":" + f.read()
+    drawn = turtle.drawing()
+    if drawn:
+        result += " DRAWING " + repr(drawn)
+    scope.clear()
+    gc.collect()
+    os.chdir(home)
+    shutil.rmtree(work, ignore_errors=True)
     if feed:
         result += " LEFTOVER"
     return result
 
-print(json.dumps([[run(p, i) for i in job["inputs"]] for p in job["programs"]]))
+def fake_input_for(feed, out):
+    def fake_input(prompt=""):
+        out.write(prompt)
+        if not feed:
+            raise EOFError("out of input")
+        return feed.pop(0)
+    return fake_input
+
+print(json.dumps([[run(p, i, n) for n, i in enumerate(job["inputs"])] for p in job["programs"]]))
 `
 
-function runPrograms(programs: string[], inputs: string[][]): string[][] {
+function runPrograms(programs: string[], inputs: string[][], files: Record<string, string>): string[][] {
   const result = spawnSync('python', ['-I', '-c', HARNESS], {
-    input: JSON.stringify({ programs, inputs }), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
+    input: JSON.stringify({ programs, inputs, files, turtle: FAKE_TURTLE }), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
   })
   if (result.status !== 0) throw new Error(result.stderr)
   return JSON.parse(result.stdout) as string[][]
@@ -224,7 +259,7 @@ describe.each(BOOKS)('%s', bookName => {
       // still has the same structure) is not a second answer.
       const variants = nearMisses(problem).filter(v => !gradeParsons(problem, v.arrangement).success)
       const [expected, ...results] = runPrograms([answer, ...variants.map(v => assembleCode(problem, v.arrangement).code)],
-        check.inputs)
+        check.inputs, Object.fromEntries((check.files ?? []).map(name => [name, readFileSync(resolve(p.dir, name), 'utf8')])))
       for (const r of expected) expect(r.startsWith('OK ') && !r.endsWith('LEFTOVER'), r).toBe(true)
       const same = variants.filter((_v, i) => results[i].every((r, k) => r === expected[k])).map(v => v.what)
       expect(same, 'these also work, so the puzzle has more than one answer: ' + same.join(' | ')).toEqual([])

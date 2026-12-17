@@ -153,8 +153,34 @@ function parseFragment(line: string): RawFragment | null {
   const stripped = line.replace(DISTRACTOR_RE, '').replace(/\s+$/, '')
   if (stripped.trim().length === 0) return null
   const prefix = leadingOf(stripped)
-  const code = stripped.slice(prefix.length).replace(/\\n/g, '\n')
+  const code = splitAtLineBreaks(stripped.slice(prefix.length))
   return { code, prefix, distractor }
+}
+
+/**
+ * A two-character backslash-n joins lines into one fragment (Python Sponge's
+ * format) — but only outside a string literal. Inside one it is Python's own
+ * escape, as in `file.write(name + "\n")`, and must stay as it is.
+ */
+export function splitAtLineBreaks(code: string): string {
+  let result = ''
+  let quote = ''
+  for (let i = 0; i < code.length; i++) {
+    const ch = code[i]
+    if (quote) {
+      result += ch
+      if (ch === '\\' && i + 1 < code.length) result += code[++i]
+      else if (ch === quote) quote = ''
+    } else if (ch === '\\' && code[i + 1] === 'n') {
+      result += '\n'
+      i++
+    } else {
+      if (ch === '"' || ch === "'") quote = ch
+      else if (ch === '#') return result + code.slice(i)
+      result += ch
+    }
+  }
+  return result
 }
 
 /** Split a source into fixed runs and blocks, by its markers. */

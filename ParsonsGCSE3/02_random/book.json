@@ -1,0 +1,56 @@
+{
+  "name": "2. The random library",
+  "id": "pg3-random",
+  "children": [
+    {
+      "id": "pg3-random-01",
+      "name": "1. Rolling two dice",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    },
+    {
+      "id": "pg3-random-02",
+      "name": "2. Tossing a coin",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    },
+    {
+      "id": "pg3-random-03",
+      "name": "3. Guess my number",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    },
+    {
+      "id": "pg3-random-04",
+      "name": "4. Team captain",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg3-random-05",
+      "name": "5. Counting rolls",
+      "guide": "c05.md",
+      "py": "c05.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "name": "6. Writing files",
+  "id": "pg3-write",
+  "children": [
+    {
+      "id": "pg3-write-01",
+      "name": "1. Saving a shopping list",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg3-write-02",
+      "name": "2. A running log",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      },
+      "additionalFiles": [
+        {
+          "filename": "log.txt",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "pg3-write-03",
+      "name": "3. Writing all the lines",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      }
+    },
+    {
+      "id": "pg3-write-04",
+      "name": "4. Passes only",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      },
+      "additionalFiles": [
+        {
+          "filename": "scores.txt",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "pg3-write-05",
+      "name": "5. A high-score table",
+      "guide": "c05.md",
+      "py": "c05.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "student"
+      },
+      "additionalFiles": [
+        {
+          "filename": "highscores.txt",
+          "visible": true
+        }
+      ]
+    }
+  ]
+}

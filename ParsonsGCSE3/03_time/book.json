@@ -1,0 +1,36 @@
+{
+  "name": "3. The time library",
+  "id": "pg3-time",
+  "children": [
+    {
+      "id": "pg3-time-01",
+      "name": "1. Countdown",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg3-time-02",
+      "name": "2. Traffic lights",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg3-time-03",
+      "name": "3. Typewriter",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    }
+  ]
+}

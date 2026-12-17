@@ -1,0 +1,56 @@
+{
+  "name": "1. The math library",
+  "id": "pg3-math",
+  "children": [
+    {
+      "id": "pg3-math-01",
+      "name": "1. Tins of paint",
+      "guide": "c01.md",
+      "py": "c01.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg3-math-02",
+      "name": "2. Packing eggs",
+      "guide": "c02.md",
+      "py": "c02.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg3-math-03",
+      "name": "3. Circles",
+      "guide": "c03.md",
+      "py": "c03.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg3-math-04",
+      "name": "4. Pythagoras",
+      "guide": "c04.md",
+      "py": "c04.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    },
+    {
+      "id": "pg3-math-05",
+      "name": "5. Minibuses",
+      "guide": "c05.md",
+      "py": "c05.py",
+      "typ": "parsons",
+      "parsons": {
+        "indent": "given"
+      }
+    }
+  ]
+}

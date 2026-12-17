@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import { describe, expect, it } from 'vitest'
 import {
-  arrangementMatchesProblem, assembleCode, gradeParsons, indentLevels, maxIndentAt,
+  arrangementMatchesProblem, assembleCode, splitAtLineBreaks, gradeParsons, indentLevels, maxIndentAt,
   migrateArrangement, parseParsonsSource, parsonsLineRoles, parsonsRows, parsonsSummary,
   setParsonsRole, shuffledArrangement,
 } from './parsons'
@@ -198,6 +198,13 @@ describe('assembleCode', () => {
     const { code, rowAt } = assembleCode(p, solved(p))
     expect(code).toBe('if True:\n    print(1)\nprint(2)\n')
     expect(rowAt).toEqual({ 1: 'p0', 2: 'p0', 3: 'p1' })
+  })
+
+  it('keeps a backslash-n inside a string as the string escape', () => {
+    const p = parseParsonsSource('file.write(name + "\\n")\nprint(\'a\\\\n\\n\')\\nprint(2)\n', { indent: 'given' })
+    const { code } = assembleCode(p, solved(p))
+    expect(code).toBe('file.write(name + "\\n")\nprint(\'a\\\\n\\n\')\nprint(2)\n')
+    expect(splitAtLineBreaks('x = "a\\nb"\\ny = 1 # one\\ntwo')).toBe('x = "a\\nb"\ny = 1 # one\\ntwo')
   })
 
   it.skipIf(!pythonAvailable)('makes a program Python compiles, for a block nested in a def', () => {

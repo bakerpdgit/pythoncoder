@@ -1,0 +1,36 @@
+{
+  "name": "Parsons GCSE 3",
+  "id": "parsons-gcse-3",
+  "children": [
+    {
+      "id": "pg3-math",
+      "name": "1. The math library",
+      "bookLink": "./01_math/book.json"
+    },
+    {
+      "id": "pg3-random",
+      "name": "2. The random library",
+      "bookLink": "./02_random/book.json"
+    },
+    {
+      "id": "pg3-time",
+      "name": "3. The time library",
+      "bookLink": "./03_time/book.json"
+    },
+    {
+      "id": "pg3-turtle",
+      "name": "4. Turtle graphics",
+      "bookLink": "./04_turtle/book.json"
+    },
+    {
+      "id": "pg3-read",
+      "name": "5. Reading files",
+      "bookLink": "./05_reading_files/book.json"
+    },
+    {
+      "id": "pg3-write",
+      "name": "6. Writing files",
+      "bookLink": "./06_writing_files/book.json"
+    }
+  ]
+}
