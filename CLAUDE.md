@@ -1039,6 +1039,12 @@ https, isolated but no SharedArrayBuffer, a WebKit tab with no service worker
   challenge filesystem's `hiddenPaths` (`parsonsHiddenPaths` in
   `utils/bookLoader.ts`): it stays *in* the filesystem, just out of the file
   browser, or the student would be looking at the answer in order.
+- **A file clicked in a Parsons activity is only looked at.** It shows
+  read-only over the puzzle (`parsonsFileView`, *Back to the puzzle*), and is
+  read again whenever the filesystem changes, so a run's output file can be
+  watched. Loading it into the editor set `openFilePath`, and the next run's
+  save wrote the assembled program over the data file — a stock-taking puzzle
+  then failed on its own `stock.csv`.
 - Submit has no tester worker: `submitParsons` grades in-process and writes one
   synthetic `TestCaseResult` with `reveal: false`, plus the grader's messages as
   `reasons`, so `TestResultsBar` shows ✗ *Not correct:* and the first reason.

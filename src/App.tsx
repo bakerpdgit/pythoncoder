@@ -381,6 +381,12 @@ export default function App() {
   const [parsonsProblem, setParsonsProblem] = useState<ParsonsProblem | null>(null)
   const [parsonsArrangement, setParsonsArrangement] = useState<ParsonsArrangement | null>(null)
   const [parsonsFeedback, setParsonsFeedback] = useState<ParsonsFeedback | null>(null)
+  // A file looked at from a Parsons activity (its data, or what the program
+  // wrote). Shown read-only over the puzzle, never loaded into the editor: the
+  // editor's text is the assembled program, and every run saves the editor's
+  // text into the open file — opening stock.csv used to get the puzzle's
+  // program saved over it.
+  const [parsonsFileView, setParsonsFileView] = useState<{ path: string, name: string, text: string | null } | null>(null)
   // Book edit mode: the teacher is trying a Parsons activity as a student would.
   const [parsonsPreview, setParsonsPreview] = useState(false)
   const [isTestRunning, setIsTestRunning] = useState(false)
@@ -2101,6 +2107,12 @@ export default function App() {
     if (!canSwitchCodeSource()) return
     if (entry.type !== 'file') return
     const mime = entry.mimeType ?? guessMimeType(entry.name)
+    if (isParsonsChallenge) {
+      const text = isTextMime(mime) && entry.content ? new TextDecoder().decode(entry.content) : null
+      setParsonsFileView({ path: entry.path, name: entry.name, text })
+      revealEditor()
+      return
+    }
     if (!isTextMime(mime)) {
       setCodeStatus(`Cannot open '${entry.name}' in the editor (not a text file). Use the file panel to download it.`)
       return
@@ -3299,6 +3311,22 @@ export default function App() {
     if (persist && key) persistParsonsState(key.rootUrl, key.id, arrangement)
   }
 
+  // A run may have rewritten the file on show (or removed it): read it again.
+  useEffect(() => {
+    const view = parsonsFileView
+    if (!view) return
+    let cancelled = false
+    void getEntryByPath(activeFilesystemId, view.path).then(entry => {
+      if (cancelled) return
+      const text = !entry?.content ? null
+        : isTextMime(entry.mimeType ?? guessMimeType(entry.name)) ? new TextDecoder().decode(entry.content) : null
+      if (!entry) { setParsonsFileView(null); return }
+      if (text !== view.text) setParsonsFileView({ ...view, text })
+    })
+    return () => { cancelled = true }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vfsReloadTrigger, activeFilesystemId])
+
   const handleParsonsShuffle = () => {
     if (!parsonsProblem) return
     applyParsonsArrangement(parsonsProblem, shuffledArrangement(parsonsProblem))
@@ -3310,6 +3338,7 @@ export default function App() {
     setParsonsArrangement(null)
     setParsonsFeedback(null)
     setParsonsPreview(false)
+    setParsonsFileView(null)
   }
 
   // Book edit mode: try the puzzle as a student would. The answer is saved
@@ -7053,6 +7082,24 @@ ${runProgramPython('exec(code_obj, globals())')}
                       disabled={isRunning}
                       activeLine={isRunning ? currentLine : -1}
                     />
+                    {parsonsFileView && (
+                      <div className="absolute inset-0 z-10 flex flex-col bg-slate-950" role="region" aria-label={`File ${parsonsFileView.name}`}>
+                        <div className="flex items-center gap-2 px-3 py-1.5 border-b border-slate-700 text-[11px] text-slate-400">
+                          <button type="button" onClick={() => setParsonsFileView(null)}
+                            className="flex flex-shrink-0 items-center gap-1 whitespace-nowrap rounded border border-slate-600 px-2 py-0.5 text-slate-200 hover:border-slate-400">
+                            <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
+                            </svg>
+                            Back to the puzzle
+                          </button>
+                          <span className="font-mono text-slate-200 truncate">{parsonsFileView.name}</span>
+                          <span className="truncate">read only — the puzzle is the program here</span>
+                        </div>
+                        <pre className="flex-1 overflow-auto p-3 font-mono text-slate-200 whitespace-pre" style={{ fontSize: editorFontSize }}>
+                          {parsonsFileView.text ?? 'This file is not text, so it cannot be shown here. Use the file panel to download it.'}
+                        </pre>
+                      </div>
+                    )}
                   </div>
                 )}
                 {openFilePath === null && !isParsonsChallenge && (

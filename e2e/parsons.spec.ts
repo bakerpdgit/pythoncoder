@@ -20,6 +20,8 @@ const FILES: Record<string, string> = {
     children: [
       { id: 'blocks', name: 'Two blocks', guide: 'guide.md', py: 'blocks.py', typ: 'parsons', parsons: { indent: 'given' } },
       { id: 'indent', name: 'Indent it', guide: 'guide.md', py: 'indent.py', typ: 'parsons' },
+      { id: 'data', name: 'With a data file', guide: 'guide.md', py: 'data.py', typ: 'parsons', parsons: { indent: 'given' },
+        additionalFiles: [{ filename: 'words.txt', visible: true }] },
     ],
   }),
   'guide.md': '# Puzzle\n\nPut the lines in order.\n',
@@ -52,6 +54,20 @@ const FILES: Record<string, string> = {
     '# end',
     '',
   ].join('\n'),
+  // p0 p1 p2: read words.txt, then write shout.txt.
+  'data.py': [
+    '# start',
+    'file = open("words.txt", "r")',
+    'text = file.read()',
+    'file.close()',
+    '# end',
+    'out = open("shout.txt", "w")',
+    'out.write(text.upper())',
+    'out.close()',
+    'print(text.upper())',
+    '',
+  ].join('\n'),
+  'words.txt': 'quiet words',
 }
 
 async function serveBook(page: Page) {
@@ -288,5 +304,31 @@ test('a teacher adds a puzzle, marks a line Movable, and previews it as a studen
   await expect(page.locator('.parsons-view')).toHaveCount(0)
   await expect.poll(() => editorText(page)).toBe(
     '# Lines outside the block stay where they are.\n# start\ntotal = 0\nfor n in range(1, 4):\n    total = total + n\nprint(total)\nprint(n) #distractor\n# end\n')
+  expect(problems).toEqual([])
+})
+
+// Opening a file in a Parsons activity once loaded it into the editor behind
+// the puzzle, and the next run saved the assembled program over it.
+test('a data file opens read-only over the puzzle, and a run never writes the program into it', async ({ page }) => {
+  const problems = watchForErrors(page, { ignoreRequestsTo: EXPECTED_MISSES })
+  await serveBook(page)
+  await openPuzzle(page, 'data')
+  await arrange(page, 'b0', ['p0', 'p1', 'p2'])
+
+  const fileRow = (name: string) => page.getByText(name, { exact: true }).first()
+  const view = (name: string) => page.getByRole('region', { name: `File ${name}` })
+  await fileRow('words.txt').click()
+  await expect(view('words.txt')).toContainText('quiet words')
+
+  await page.keyboard.press('Control+F5')
+  await expect.poll(() => consoleCopy(page).catch(() => ''), { timeout: 60_000 }).toContain('QUIET WORDS')
+  // The data file is as it was, and what the program wrote can be looked at too.
+  await expect(view('words.txt')).toContainText('quiet words')
+  await fileRow('shout.txt').click()
+  await expect(view('shout.txt')).toContainText('QUIET WORDS')
+
+  await page.getByRole('button', { name: 'Back to the puzzle' }).click()
+  await expect(view('shout.txt')).toHaveCount(0)
+  await expect(row(page, 'p0')).toBeVisible()
   expect(problems).toEqual([])
 })
