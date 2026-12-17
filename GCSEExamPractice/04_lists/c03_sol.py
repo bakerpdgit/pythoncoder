@@ -13,17 +13,17 @@ minToFind = int(input("Enter min. number: "))
 
 # stop as soon as found2 is set, or the list runs out
 while found2 == 0 and index < len(earlyPrimes):
-  if earlyPrimes[index] >= minToFind:
-    if found1 == 0:
-      found1 = earlyPrimes[index]
-    else:
-      found2 = earlyPrimes[index]
-  index = index + 1
+    if earlyPrimes[index] >= minToFind:
+        if found1 == 0:
+            found1 = earlyPrimes[index]
+        else:
+            found2 = earlyPrimes[index]
+    index = index + 1
 
 # output
 if found1 > 0 and found2 > 0:
-  print("{} and {} are the first two numbers at least that much in the list".format(found1, found2))
+    print("{} and {} are the first two numbers at least that much in the list".format(found1, found2))
 elif found1 > 0:
-  print("{} is the only number at least that much in the list".format(found1))
+    print("{} is the only number at least that much in the list".format(found1))
 else:
-  print("no numbers in the list are at least that much")
+    print("no numbers in the list are at least that much")

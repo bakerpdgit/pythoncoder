@@ -16,7 +16,7 @@ print(DIVIDER)
 
 # one row per record: the ID centred, the numbers right-aligned to 1dp
 for record in records:
-  print("|{:^10}|{:>10.1f}|{:>10.1f}|".format(record[0], record[1], record[2]))
+    print("|{:^10}|{:>10.1f}|{:>10.1f}|".format(record[0], record[1], record[2]))
 
 # output bottom border
 print(DIVIDER)

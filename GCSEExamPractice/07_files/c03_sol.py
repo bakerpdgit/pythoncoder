@@ -10,21 +10,21 @@ numOfTerms = 0
 # SUBPROGRAMS
 
 def fillSequence(lst, n):
-  nextTerm = 0
-  while len(lst) < n:
-    # the next term is the sum of the last two
-    nextTerm = lst[len(lst) - 1] + lst[len(lst) - 2]
-    lst.append(nextTerm)
+    nextTerm = 0
+    while len(lst) < n:
+        # the next term is the sum of the last two
+        nextTerm = lst[len(lst) - 1] + lst[len(lst) - 2]
+        lst.append(nextTerm)
 
 def writeFile(lstOfNumbers, filename):
-  prefix = ""
-  nextLine = ""
-  myFile = open(filename, "w")
-  for num in lstOfNumbers:
-    nextLine = "{}{}".format(prefix, num)
-    myFile.write(nextLine)
-    prefix = "\n"
-  myFile.close()
+    prefix = ""
+    nextLine = ""
+    myFile = open(filename, "w")
+    for num in lstOfNumbers:
+        nextLine = "{}{}".format(prefix, num)
+        myFile.write(nextLine)
+        prefix = "\n"
+    myFile.close()
 
 # MAIN PROGRAM
 

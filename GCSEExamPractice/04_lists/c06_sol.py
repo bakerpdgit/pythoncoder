@@ -10,20 +10,20 @@ mergedList = []
 
 # take the smaller front item each time until one list is empty
 while len(nums1) > 0 and len(nums2) > 0:
-  if nums1[0] < nums2[0]:
-    mergedList.append(nums1[0])
-    del nums1[0]
-  else:
-    mergedList.append(nums2[0])
-    del nums2[0]
+    if nums1[0] < nums2[0]:
+        mergedList.append(nums1[0])
+        del nums1[0]
+    else:
+        mergedList.append(nums2[0])
+        del nums2[0]
 
 # add any remaining items from nums1 onto the merged list
 for num in nums1:
-  mergedList.append(num)
+    mergedList.append(num)
 
 # add any remaining items from nums2 onto the merged list
 for num in nums2:
-  mergedList.append(num)
+    mergedList.append(num)
 
 # output the result
 print(mergedList)

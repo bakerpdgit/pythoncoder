@@ -22,8 +22,8 @@ found2 = 0
 
 # output
 if found1 > 0 and found2 > 0:
-  print("{} and {} are the first two numbers at least that much in the list".format(found1, found2))
+    print("{} and {} are the first two numbers at least that much in the list".format(found1, found2))
 elif found1 > 0:
-  print("{} is the only number at least that much in the list".format(found1))
+    print("{} is the only number at least that much in the list".format(found1))
 else:
-  print("no numbers in the list are at least that much")
+    print("no numbers in the list are at least that much")

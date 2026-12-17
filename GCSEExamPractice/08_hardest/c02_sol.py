@@ -17,8 +17,8 @@ prefix = ""
 # the last line of the original file is where the pattern carries on from
 myFile = open(FILENAME1, "r")
 for line in myFile:
-  if line.strip() != "":
-    lastLine = line.strip()
+    if line.strip() != "":
+        lastLine = line.strip()
 myFile.close()
 
 parts = lastLine.split(",")
@@ -29,7 +29,7 @@ linesWanted = int(input("How many more lines? "))
 # each new line starts with the last line's second number
 myFile = open(FILENAME2, "w")
 for count in range(linesWanted):
-  myFile.write("{}{},{}".format(prefix, second, second + 1))
-  second = second + 1
-  prefix = "\n"
+    myFile.write("{}{},{}".format(prefix, second, second + 1))
+    second = second + 1
+    prefix = "\n"
 myFile.close()

@@ -18,12 +18,12 @@ matchesFound = False
 # ==> choose the correct next line
 # while validLocation == False:
 # while validLocation == True:
-  locationIDToFind = input("Enter location id: ")
-  # ==> choose the correct next line
-  # if locationIDToFind.isalnum() == True:
-  # if locationIDToFind.isdigit() == True:
-    locationIDToFind = int(locationIDToFind)
-    validLocation = True
+    locationIDToFind = input("Enter location id: ")
+    # ==> choose the correct next line
+    # if locationIDToFind.isalnum() == True:
+    # if locationIDToFind.isdigit() == True:
+        locationIDToFind = int(locationIDToFind)
+        validLocation = True
 
 # input a date as a string in the format dd/mm/yyyy
 dateToFind = input("Enter date in format dd/mm/yyyy: ")
@@ -34,7 +34,7 @@ for record in solarRecords:
 
 # output
 if matchesFound == True:
-  # ==> complete the gap
-  print("Max solar generation (kwh) found for that location/date was {}".format(__________________))
+    # ==> complete the gap
+    print("Max solar generation (kwh) found for that location/date was {}".format(__________________))
 else:
-  print("Records matching that location/date were not found")
+    print("Records matching that location/date were not found")

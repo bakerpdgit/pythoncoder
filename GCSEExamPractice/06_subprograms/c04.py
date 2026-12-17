@@ -9,17 +9,17 @@ mixedContents = []
 # SUBPROGRAMS
 
 def interleave(pList1, pList2):
-  # local variables
-  result = []
+    # local variables
+    result = []
 
-  # ==> validate the list lengths as requested
+    # ==> validate the list lengths as requested
 
   
-  # ==> complete the required subprogram
+    # ==> complete the required subprogram
   
 
-  # ==> complete the return statement
-  return _______
+    # ==> complete the return statement
+    return _______
 
 # MAIN PROGRAM
 

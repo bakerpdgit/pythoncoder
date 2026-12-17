@@ -11,11 +11,11 @@ priceWithVat = 0.0
 # SUBPROGRAMS
 
 def addVat(pPrice):
-  # local variables
-  result = 0.0
+    # local variables
+    result = 0.0
 
-  result = pPrice + pPrice * VAT_RATE
-  return result
+    result = pPrice + pPrice * VAT_RATE
+    return result
 
 # MAIN PROGRAM
 

@@ -13,10 +13,10 @@ searchAge = int(input("Enter an age to search for: "))
 
 # print the name of everyone who is that age
 for record in peopleRecords:
-  if record[1] == searchAge:
-    print(record[0])
-    foundMatch = True
+    if record[1] == searchAge:
+        print(record[0])
+        foundMatch = True
 
 # output
 if foundMatch == False:
-  print("NO MATCHES")
+    print("NO MATCHES")

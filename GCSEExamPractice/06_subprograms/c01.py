@@ -6,13 +6,13 @@ surname = ""
 # SUBPROGRAMS
 
 def outputEmployeeCode(pFirstname, pSurname):
-  # local vars
-  code = ""
+    # local vars
+    code = ""
 
-  # ==> complete the processing to generate the new code
+    # ==> complete the processing to generate the new code
   
-  # output
-  print("The new employee code is {}".format(code))
+    # output
+    print("The new employee code is {}".format(code))
 
 # MAIN PROGRAM
 

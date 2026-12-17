@@ -15,9 +15,9 @@ myFile = open(FILENAME, "r")
 
 # output each name starting with that letter, whatever its case
 for line in myFile:
-  line = line.strip()
-  if line[0].upper() == letter.upper():
-    print(line)
+    line = line.strip()
+    if line[0].upper() == letter.upper():
+        print(line)
 
 # close the file
 myFile.close()

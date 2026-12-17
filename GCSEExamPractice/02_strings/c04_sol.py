@@ -12,7 +12,7 @@ line = line.strip("*")
 
 # keep replacing "ba" with "b" until there is none left
 while line.find("ba") != -1:
-  line = line.replace("ba", "b")
+    line = line.replace("ba", "b")
 
 # output the updated variable contents
 print(line)

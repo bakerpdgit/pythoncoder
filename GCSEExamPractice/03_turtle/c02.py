@@ -14,15 +14,15 @@ RADIUS = 30
 # ==> iterate over each colour in the list
 for col in _______:
 
-  # ==> set the fill colour to the current list colour
-  myTurtle.fillcolor(___)
+    # ==> set the fill colour to the current list colour
+    myTurtle.fillcolor(___)
 
-  myTurtle.begin_fill()
-  myTurtle.circle(RADIUS)
-  # ==> complete the fill operation
-  myTurtle.________()
+    myTurtle.begin_fill()
+    myTurtle.circle(RADIUS)
+    # ==> complete the fill operation
+    myTurtle.________()
 
-  # ==> write three lines below to raise the pen, move forward by double the radius and then lower the pen again
+    # ==> write three lines below to raise the pen, move forward by double the radius and then lower the pen again
 
 
 # ==> hide the turtle at the end of the animation

@@ -13,9 +13,9 @@ myFile = None
 myFile = open(FILENAME, "r")
 
 for line in myFile:
-  line = line.strip()
-  # ==> complete the next line
-  total = total + int(______)
+    line = line.strip()
+    # ==> complete the next line
+    total = total + int(______)
 
 # close the file to re-open it in append mode
 myFile.close()

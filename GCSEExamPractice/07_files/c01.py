@@ -16,9 +16,9 @@ myFile =
 
 # ==> complete the logic in this loop to output the required names
 for line in myFile:
-  line = line.strip()
-  if _______________________________:
-    print(_______)
+    line = line.strip()
+    if _______________________________:
+        print(_______)
 
 # close the file
 myFile.close()

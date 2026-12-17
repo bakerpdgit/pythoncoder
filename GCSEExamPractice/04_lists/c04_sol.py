@@ -17,7 +17,7 @@ endIndex = int(input("Enter an inclusive index to end at: "))
 
 # round each number in the range up, and add it to the total
 for index in range(startIndex, endIndex + 1):
-  ceilingTotal = ceilingTotal + math.ceil(nums[index])
+    ceilingTotal = ceilingTotal + math.ceil(nums[index])
 
 # output
 print("The total of the ceiling values for list numbers in that range is {}".format(ceilingTotal))

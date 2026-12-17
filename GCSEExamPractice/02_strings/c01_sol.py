@@ -16,7 +16,7 @@ line = input("Enter three decimals, separated by commas: ")
 # split the line at the commas and add up the three numbers
 parts = line.split(",")
 for part in parts:
-  total = total + float(part)
+    total = total + float(part)
 
 # round down (int would round a negative total up)
 roundedTotal = math.floor(total)

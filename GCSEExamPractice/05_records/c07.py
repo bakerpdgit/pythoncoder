@@ -19,12 +19,12 @@ newProductID = input("Enter a product ID to add: ")
 
 # ==> rearrange these lines to continually input a new stock quantity until a valid positive integer is entered
 # REARRANGE SECTION - USE ALT & UP/DOWN ARROWS TO REARRANGE A LINE
-  else:
-    print("invalid stock quantity...please try again")
-    newStockQuantity = int(enteredStockQuantity)
-  enteredStockQuantity = input("Enter stock quantity as a positive integer: ")
+    else:
+        print("invalid stock quantity...please try again")
+        newStockQuantity = int(enteredStockQuantity)
+    enteredStockQuantity = input("Enter stock quantity as a positive integer: ")
 while newStockQuantity == -1:
-  if enteredStockQuantity.isdigit() == True and int(enteredStockQuantity) > 0:
+    if enteredStockQuantity.isdigit() == True and int(enteredStockQuantity) > 0:
 # END OF REARRANGE SECTION #
 
 # ==> complete a processing loop to find the correct location for the new record and insert it

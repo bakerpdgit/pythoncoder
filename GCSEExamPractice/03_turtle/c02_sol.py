@@ -12,14 +12,14 @@ RADIUS = 30
 
 for col in colours:
 
-  myTurtle.fillcolor(col)
-  myTurtle.begin_fill()
-  myTurtle.circle(RADIUS)
-  myTurtle.end_fill()
+    myTurtle.fillcolor(col)
+    myTurtle.begin_fill()
+    myTurtle.circle(RADIUS)
+    myTurtle.end_fill()
 
-  myTurtle.penup()
-  myTurtle.forward(RADIUS * 2)
-  myTurtle.pendown()
+    myTurtle.penup()
+    myTurtle.forward(RADIUS * 2)
+    myTurtle.pendown()
 
 # hide the turtle at the end of the animation
 myTurtle.hideturtle()

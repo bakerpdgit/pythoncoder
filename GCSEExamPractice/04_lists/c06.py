@@ -10,16 +10,16 @@ mergedList = []
 
 # ==> complete the processing loop
 while len(nums1) > 0 and len(nums2) > 0:
-  if nums1[0] < nums2[0]:
-    mergedList.append(nums1[0])
-    del nums1[0]
-  else:
-    ___________________________
-    _____________
+    if nums1[0] < nums2[0]:
+        mergedList.append(nums1[0])
+        del nums1[0]
+    else:
+        ___________________________
+        _____________
 
 # add any remaining items from nums1 onto the merged list
 for num in nums1:
-  mergedList.append(____)
+    mergedList.append(____)
 
 # ==> add any remaining items from nums2 onto the merged list
 

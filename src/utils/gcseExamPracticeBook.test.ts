@@ -188,6 +188,15 @@ describe('the GCSE Exam Practice book', () => {
     }
     expect(plsProblems(read(BOOK_DIR, 'start.py'))).toEqual([])
   })
+
+  it('indents everything in fours, as the PLS does (rearranging puzzles included)', () => {
+    const files = [{ dir: BOOK_DIR, name: 'start.py' }, ...tasks.flatMap(task =>
+      [task.challenge.py!, task.challenge.sol!.file].map(name => ({ dir: task.dir, name })))]
+    for (const { dir, name } of files) {
+      const odd = read(dir, name).split('\n').filter(line => line.trim() && !/^(?: {4})*\S/.test(line))
+      expect(odd, name).toEqual([])
+    }
+  })
 })
 
 describe.skipIf(!pythonAvailable)('the GCSE Exam Practice book under native Python', () => {

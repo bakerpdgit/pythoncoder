@@ -12,10 +12,10 @@ rangeResult = 0.0
 
 # keep the smallest and largest numbers seen so far
 for num in nums:
-  if num < minNum:
-    minNum = num
-  if num > maxNum:
-    maxNum = num
+    if num < minNum:
+        minNum = num
+    if num > maxNum:
+        maxNum = num
 
 rangeResult = maxNum - minNum
 

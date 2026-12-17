@@ -22,6 +22,6 @@ code = input("Enter the employee code to validate: ")
 
 # output
 if valid == True:
-  print(VALID_MESSAGE)
+    print(VALID_MESSAGE)
 else:
-  print(INVALID_MESSAGE)
+    print(INVALID_MESSAGE)

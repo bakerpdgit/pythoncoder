@@ -12,13 +12,13 @@ searchDigit = input("Enter a single digit to search for: ")
 
 # validate: exactly one character, and that character a digit
 if searchDigit.isdigit() == False or len(searchDigit) != 1:
-  print("invalid input")
+    print("invalid input")
 else:
 
-  # count the numbers whose digits include the one entered
-  for num in nums:
-    if str(num).find(searchDigit) != -1:
-      countMatches = countMatches + 1
+    # count the numbers whose digits include the one entered
+    for num in nums:
+        if str(num).find(searchDigit) != -1:
+            countMatches = countMatches + 1
 
-  # output
-  print("Numbers in the list containing that digit: {}".format(countMatches))
+    # output
+    print("Numbers in the list containing that digit: {}".format(countMatches))

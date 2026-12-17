@@ -7,19 +7,19 @@ mixedContents = []
 # SUBPROGRAMS
 
 def interleave(pList1, pList2):
-  # local variables
-  result = []
+    # local variables
+    result = []
 
-  # the lists must be the same length
-  if len(pList1) != len(pList2):
-    print("ERROR WITH LIST LENGTHS")
-  else:
-    # one item from each list in turn
-    for index in range(len(pList1)):
-      result.append(pList1[index])
-      result.append(pList2[index])
+    # the lists must be the same length
+    if len(pList1) != len(pList2):
+        print("ERROR WITH LIST LENGTHS")
+    else:
+        # one item from each list in turn
+        for index in range(len(pList1)):
+            result.append(pList1[index])
+            result.append(pList2[index])
 
-  return result
+    return result
 
 # MAIN PROGRAM
 

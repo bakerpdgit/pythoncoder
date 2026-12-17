@@ -9,8 +9,8 @@ result = ""
 
 # ==> complete the processing loop
 for index in range(len(letters) - 1, -1, ____):
-  letter = letters[index]
-  if 
+    letter = letters[index]
+    if 
 
 # output the result
 print(result)

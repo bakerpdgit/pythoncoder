@@ -11,7 +11,7 @@ firstname = input("Enter firstname to insert in the list: ")
 
 # ==> complete the processing to locate the correct position for the insertion
 while index < len(_______) and names[index] < ________:
-  index = index + ___
+    index = index + ___
 
 # ==> insert the item into the list at the required place
 names.

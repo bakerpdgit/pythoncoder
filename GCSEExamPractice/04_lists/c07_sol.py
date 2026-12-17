@@ -9,9 +9,9 @@ result = ""
 
 # work backwards from the last index to index 0
 for index in range(len(letters) - 1, -1, -1):
-  letter = letters[index]
-  if letter == "a" or letter == "e" or letter == "i" or letter == "o" or letter == "u":
-    result = result + letter
+    letter = letters[index]
+    if letter == "a" or letter == "e" or letter == "i" or letter == "o" or letter == "u":
+        result = result + letter
 
 # output the result
 print(result)

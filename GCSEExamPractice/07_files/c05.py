@@ -11,16 +11,16 @@ newLines = []
 # SUBPROGRAMS
 
 def getLinesAsList(filename):
-  myFile = open(filename, "r")
-  result = myFile.readlines()
-  myFile.close()
-  return result
+    myFile = open(filename, "r")
+    result = myFile.readlines()
+    myFile.close()
+    return result
 
 def writeLinesAsList(filename, lst):
-  myFile = open(filename, "w")
-  # ==> complete the next line to write the contents of the list to the file
-  myFile.writelines(___)
-  myFile.close()
+    myFile = open(filename, "w")
+    # ==> complete the next line to write the contents of the list to the file
+    myFile.writelines(___)
+    myFile.close()
 
 # MAIN PROGRAM
 

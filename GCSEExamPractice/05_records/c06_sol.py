@@ -13,12 +13,12 @@ record = []
 ageToDelete = int(input("Enter an age to delete: "))
 
 while index < len(peopleRecords):
-  record = peopleRecords[index]
-  # after a deletion the next record has moved into this index
-  if record[1] == ageToDelete:
-    del peopleRecords[index]
-  else:
-    index = index + 1
+    record = peopleRecords[index]
+    # after a deletion the next record has moved into this index
+    if record[1] == ageToDelete:
+        del peopleRecords[index]
+    else:
+        index = index + 1
 
 # output
 print(peopleRecords)

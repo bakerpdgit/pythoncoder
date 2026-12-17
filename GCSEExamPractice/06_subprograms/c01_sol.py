@@ -6,15 +6,15 @@ surname = ""
 # SUBPROGRAMS
 
 def outputEmployeeCode(pFirstname, pSurname):
-  # local vars
-  code = ""
+    # local vars
+    code = ""
 
-  # three letters of the surname, then two of the firstname, in capitals
-  code = pSurname[0:3] + pFirstname[0:2]
-  code = code.upper()
+    # three letters of the surname, then two of the firstname, in capitals
+    code = pSurname[0:3] + pFirstname[0:2]
+    code = code.upper()
 
-  # output
-  print("The new employee code is {}".format(code))
+    # output
+    print("The new employee code is {}".format(code))
 
 # MAIN PROGRAM
 

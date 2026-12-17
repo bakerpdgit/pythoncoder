@@ -9,7 +9,7 @@ totalOfProducts = 0
 
 # multiply the numbers at each index together and add them up
 for index in range(len(nums1)):
-  totalOfProducts = totalOfProducts + nums1[index] * nums2[index]
+    totalOfProducts = totalOfProducts + nums1[index] * nums2[index]
 
 # output
 print("The total of the pair products is {}".format(totalOfProducts))

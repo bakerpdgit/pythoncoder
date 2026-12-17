@@ -1103,7 +1103,9 @@ https, isolated but no SharedArrayBuffer, a WebKit tab with no service worker
   tkinter headless with the canonical SVG) and puts the result through the
   real `evaluateAll`: each solution must pass and each starter fail. Every
   `**Example input**` / `**Example output**` pair in a guide must be what the
-  solution prints, and solutions and starters must stay inside the PLS.
+  solution prints, and solutions and starters must stay inside the PLS and
+  be indented in fours (the old site's were two-space; a rearranging puzzle's
+  deliberately wrong indents were doubled with everything else).
 - Brought over with fixes: patterns ending `\.` under `ignore: "p"` (the
   flag strips the `.` from the pattern too, leaving an invalid regex, so the
   maths task could never pass); `while True`, `+=`, negative indexes and a

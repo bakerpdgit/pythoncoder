@@ -15,13 +15,13 @@ myFile = open(FILENAME, "r")
 
 # add the smaller number of each line to the total
 for line in myFile:
-  parts = line.strip().split(",")
-  first = int(parts[0])
-  second = int(parts[1])
-  if first < second:
-    totalOfSmallest = totalOfSmallest + first
-  else:
-    totalOfSmallest = totalOfSmallest + second
+    parts = line.strip().split(",")
+    first = int(parts[0])
+    second = int(parts[1])
+    if first < second:
+        totalOfSmallest = totalOfSmallest + first
+    else:
+        totalOfSmallest = totalOfSmallest + second
 
 # close the file
 myFile.close()

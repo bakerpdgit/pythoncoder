@@ -13,8 +13,8 @@ record = []
 ageToDelete = ____________________
 
 while index < len(peopleRecords):
-  record = peopleRecords[index]
-  # ==> complete the processing loop to delete matching records and increment index otherwise
+    record = peopleRecords[index]
+    # ==> complete the processing loop to delete matching records and increment index otherwise
 
 # output
 print(peopleRecords)

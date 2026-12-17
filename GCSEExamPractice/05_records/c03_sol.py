@@ -15,10 +15,10 @@ searchName = input("Enter a name to search for: ")
 
 # total the ages up to and including the named person's
 while foundPerson == False and index < len(peopleRecords):
-  totalAges = totalAges + peopleRecords[index][1]
-  if peopleRecords[index][0] == searchName:
-    foundPerson = True
-  index = index + 1
+    totalAges = totalAges + peopleRecords[index][1]
+    if peopleRecords[index][0] == searchName:
+        foundPerson = True
+    index = index + 1
 
 # output
 print("The total of the required ages is {}".format(totalAges))

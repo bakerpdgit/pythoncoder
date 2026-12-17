@@ -17,22 +17,22 @@ newProductID = input("Enter a product ID to add: ")
 
 # keep asking until a positive whole number is entered
 while newStockQuantity == -1:
-  enteredStockQuantity = input("Enter stock quantity as a positive integer: ")
-  if enteredStockQuantity.isdigit() == True and int(enteredStockQuantity) > 0:
-    newStockQuantity = int(enteredStockQuantity)
-  else:
-    print("invalid stock quantity...please try again")
+    enteredStockQuantity = input("Enter stock quantity as a positive integer: ")
+    if enteredStockQuantity.isdigit() == True and int(enteredStockQuantity) > 0:
+        newStockQuantity = int(enteredStockQuantity)
+    else:
+        print("invalid stock quantity...please try again")
 
 # insert before the first record with a larger ID
 while completed == False and index < len(stockRecords):
-  if stockRecords[index][0] > newProductID:
-    stockRecords.insert(index, [newProductID, newStockQuantity])
-    completed = True
-  index = index + 1
+    if stockRecords[index][0] > newProductID:
+        stockRecords.insert(index, [newProductID, newStockQuantity])
+        completed = True
+    index = index + 1
 
 # no larger ID: the new record goes on the end
 if completed == False:
-  stockRecords.append([newProductID, newStockQuantity])
+    stockRecords.append([newProductID, newStockQuantity])
 
 # output the updated list of records
 print(stockRecords)

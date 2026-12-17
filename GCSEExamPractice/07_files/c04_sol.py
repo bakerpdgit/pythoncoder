@@ -16,8 +16,8 @@ myFile = open(FILENAME, "w")
 
 # one record per line, with a new line before every record but the first
 for record in records:
-  myFile.write("{}{},{}".format(prefix, record[0], record[1]))
-  prefix = "\n"
+    myFile.write("{}{},{}".format(prefix, record[0], record[1]))
+    prefix = "\n"
 
 # close the file
 myFile.close()

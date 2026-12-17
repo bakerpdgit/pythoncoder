@@ -15,23 +15,23 @@ matchesFound = False
 
 # input a location ID, asking again until it is a whole number
 while validLocation == False:
-  locationIDToFind = input("Enter location id: ")
-  if locationIDToFind.isdigit() == True:
-    locationIDToFind = int(locationIDToFind)
-    validLocation = True
+    locationIDToFind = input("Enter location id: ")
+    if locationIDToFind.isdigit() == True:
+        locationIDToFind = int(locationIDToFind)
+        validLocation = True
 
 # input a date as a string in the format dd/mm/yyyy
 dateToFind = input("Enter date in format dd/mm/yyyy: ")
 
 # the date is the first ten characters of the capture date & time
 for record in solarRecords:
-  if record[0] == locationIDToFind and record[1][0:10] == dateToFind:
-    if matchesFound == False or record[2] > maxSolarGeneration:
-      maxSolarGeneration = record[2]
-    matchesFound = True
+    if record[0] == locationIDToFind and record[1][0:10] == dateToFind:
+        if matchesFound == False or record[2] > maxSolarGeneration:
+            maxSolarGeneration = record[2]
+        matchesFound = True
 
 # output
 if matchesFound == True:
-  print("Max solar generation (kwh) found for that location/date was {}".format(maxSolarGeneration))
+    print("Max solar generation (kwh) found for that location/date was {}".format(maxSolarGeneration))
 else:
-  print("Records matching that location/date were not found")
+    print("Records matching that location/date were not found")
