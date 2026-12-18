@@ -602,7 +602,11 @@ https, isolated but no SharedArrayBuffer, a WebKit tab with no service worker
   "Don't save", and by `deleteFilesystem` (Reset challenge, Reset book).
 - Offered when a filesystem becomes active, but only after startup routing has
   settled (`startupSettled`), so a `?book=` link offers the activity the student
-  lands in rather than `default`. Nothing is offered unless the backup differs
+  lands in rather than `default`. Nor while a book is open and `default` is
+  only where the editor is parked (the contents page, and the moment between
+  entering an activity and its filesystem loading): `default`'s backup waits
+  for Close book, rather than being asked about on every walk back to the
+  contents. Nothing is offered unless the backup differs
   from the saved file. **Restore** puts the changes back *unsaved*, exactly as
   left; **Use last saved version** discards it. While the question is open
   `draftGateFsRef` stops the auto-opened file's clean state from clearing it,

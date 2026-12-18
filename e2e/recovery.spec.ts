@@ -62,6 +62,41 @@ test('choosing the saved version discards the backup', async ({ page }) => {
   expect(problems).toEqual([])
 })
 
+test('a book\'s contents page does not offer the student\'s own backup', async ({ page }) => {
+  const BOOK = 'https://books.example.test/recover/'
+  const problems = watchForErrors(page, { ignoreRequestsTo: [/books\.example\.test/, /\/api\/proxy/] })
+  await page.route(/^https:\/\/books\.example\.test\/recover\//, route => {
+    const name = route.request().url().slice(BOOK.length)
+    return name === '01.py'
+      ? route.fulfill({ status: 200, contentType: 'text/plain', headers: { 'Access-Control-Allow-Origin': '*' }, body: 'print("one")\n' })
+      : route.fulfill({ status: 404, body: 'Not Found' })
+  })
+  // Planted before the page runs: one set from a loaded page is cleared by that
+  // page's own pagehide sync as it navigates away.
+  await page.addInitScript(key => {
+    if (sessionStorage.getItem('planted')) return
+    sessionStorage.setItem('planted', '1')
+    localStorage.setItem(key, JSON.stringify({ path: '/main.py', content: 'print("left unsaved")', savedAt: Date.now() }))
+  }, DRAFT_KEY)
+
+  // Landing on the contents, and coming back to them from an activity, are
+  // both still reading the book: the backup is not theirs to ask about.
+  await page.goto(`/?book=${encodeURIComponent(BOOK)}&simple=1`)
+  await page.getByRole('button', { name: '01', exact: true }).click()
+  await expect(page.getByText('01 Instructions')).toBeVisible()
+  await page.getByTitle('Go back').click()
+  await expect(page.getByRole('button', { name: '01', exact: true })).toBeVisible()
+  await page.waitForTimeout(500)
+  await expect(recoverDialog(page)).toHaveCount(0)
+
+  // Closing the book returns to the student's own files, where it is offered.
+  await page.getByTitle('Close book').first().click()
+  await expect(recoverDialog(page)).toBeVisible()
+  await page.getByRole('button', { name: 'Restore my changes' }).click()
+  await expect(editor(page)).toContainText('left unsaved')
+  expect(problems).toEqual([])
+})
+
 test('a crashed Pyodide is reset and the program run again, once', async ({ page }) => {
   const problems = watchForErrors(page)
   await page.goto('/')

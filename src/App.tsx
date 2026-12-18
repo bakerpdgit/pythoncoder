@@ -2219,15 +2219,21 @@ export default function App() {
     if (choice === 'restore') await restoreDraftRef.current(fsId, draft)
   }
 
+  // While a book is open, `default` is only where the editor is parked — on the
+  // contents page, and for a moment on the way into an activity before its
+  // filesystem loads — never the student's own work. Offering its backup then
+  // asked about main.py over a book they were still reading, on every walk
+  // back to the contents. It waits until the book is closed instead.
+  const bookParksDefault = !!bookNavState && activeFilesystemId === 'default'
   useEffect(() => {
     draftGateFsRef.current = null
-    if (!draftsEnabled) return
+    if (!draftsEnabled || bookParksDefault) return
     const draft = readDraft(activeFilesystemId)
     if (!draft) return
     draftGateFsRef.current = activeFilesystemId
     void offerDraft(activeFilesystemId, draft)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeFilesystemId, draftsEnabled])
+  }, [activeFilesystemId, draftsEnabled, bookParksDefault])
 
   const handlePreviewHtml = async (entry: VFSEntry) => {
     if (entry.type !== 'file' || !isHtmlFile(entry.name, entry.mimeType ?? guessMimeType(entry.name))) {
