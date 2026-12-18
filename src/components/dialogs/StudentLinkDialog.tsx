@@ -4,7 +4,7 @@ import { fetchBookManifest, findBookTargetById, isBookRef, resolveBookShareSourc
 import { githubRepositoryBookUrl } from '../../utils/bookSource'
 import { detectResourceKind } from '../../utils/resourceKind'
 import { isSimpleBookUrl, simpleBookRootUrl } from '../../utils/simpleBook'
-import { fetchTutorialCatalog, type LearningTutorial } from '../../utils/tutorialCatalog'
+import { fetchTutorialCatalog, groupTutorials, type LearningTutorial } from '../../utils/tutorialCatalog'
 import type { WorkerRunMode } from '../../utils/urlRunMode'
 import { createFilesystemFromFiles, deleteFilesystem, listFilesystems } from '../../utils/virtualFS'
 import { ResourceFinder, type FoundResource } from './ResourceFinder'
@@ -428,7 +428,13 @@ function SourcePicker({ onPick, onClose, pending }: {
           <select aria-label="Tutorial" value={tutorialIndex} onChange={e => setTutorialIndex(e.target.value)}
             className="w-full bg-slate-900 border border-slate-600 rounded px-2 py-2 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-sky-400">
             <option value="">Choose a tutorial…</option>
-            {catalog.map((t, i) => <option key={t.book ?? t.github} value={i}>{t.name}</option>)}
+            {groupTutorials(catalog).map(group => (
+              <optgroup key={group.name} label={group.name}>
+                {group.tutorials.map(t => (
+                  <option key={t.book ?? t.github} value={catalog.indexOf(t)}>{t.name}</option>
+                ))}
+              </optgroup>
+            ))}
           </select>
         )}
         <div className="flex justify-between mt-4">

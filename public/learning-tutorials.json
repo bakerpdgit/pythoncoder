@@ -1,99 +1,119 @@
 [
   {
     "name": "Tutorial 1 (GCSE)",
+    "group": "Tutorials",
     "github": "https://github.com/bakerpdgit/tutorial1"
   },
   {
     "name": "Tutorial 2 (A Level part 1)",
+    "group": "Tutorials",
     "github": "https://github.com/bakerpdgit/tutorial2"
   },
   {
     "name": "Tutorial 3 (A Level part 2)",
+    "group": "Tutorials",
     "github": "https://github.com/bakerpdgit/tutorial3"
   },
   {
     "name": "Tutorial 4 (Extension)",
+    "group": "Tutorials",
     "github": "https://github.com/bakerpdgit/tutorial4"
   },
   {
+    "name": "GCSE Exam Practice",
+    "group": "Tutorials",
+    "github": "https://github.com/bakerpdgit/pythoncoder",
+    "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/GCSEExamPractice/book.json"
+  },
+  {
     "name": "Parsons GCSE 1",
+    "group": "Parsons Problems",
     "github": "https://github.com/bakerpdgit/pythoncoder",
     "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/ParsonsGCSE1/book.json"
   },
   {
     "name": "Parsons GCSE 2",
+    "group": "Parsons Problems",
     "github": "https://github.com/bakerpdgit/pythoncoder",
     "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/ParsonsGCSE2/book.json"
   },
   {
     "name": "Parsons GCSE 3",
+    "group": "Parsons Problems",
     "github": "https://github.com/bakerpdgit/pythoncoder",
     "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/ParsonsGCSE3/book.json"
   },
   {
     "name": "Parsons GCSE 4",
+    "group": "Parsons Problems",
     "github": "https://github.com/bakerpdgit/pythoncoder",
     "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/ParsonsGCSE4/book.json"
   },
   {
-    "name": "GCSE Exam Practice",
-    "github": "https://github.com/bakerpdgit/pythoncoder",
-    "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/GCSEExamPractice/book.json"
+    "name": "Fun Challenges 1",
+    "group": "Fun Challenges",
+    "github": "https://github.com/bakerpdgit/funchallenges1"
+  },
+  {
+    "name": "Fun Challenges 2",
+    "group": "Fun Challenges",
+    "github": "https://github.com/bakerpdgit/funchallenges2"
+  },
+  {
+    "name": "Fun Challenges 3",
+    "group": "Fun Challenges",
+    "github": "https://github.com/bakerpdgit/funchallenges3"
+  },
+  {
+    "name": "Fun Challenges 4",
+    "group": "Fun Challenges",
+    "github": "https://github.com/bakerpdgit/funchallenges4"
+  },
+  {
+    "name": "Fun Challenges 5",
+    "group": "Fun Challenges",
+    "github": "https://github.com/bakerpdgit/funchallenges5"
   },
   {
     "name": "Tracing",
+    "group": "Feature Demos",
     "github": "https://github.com/bakerpdgit/pythoncoder",
     "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/Tracing/book.json",
     "mode": "trace"
   },
   {
     "name": "Turtle",
+    "group": "Feature Demos",
     "github": "https://github.com/bakerpdgit/pythoncoder",
     "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/Turtle/book.json",
     "mode": "run"
   },
   {
     "name": "Pygame",
+    "group": "Feature Demos",
     "github": "https://github.com/bakerpdgit/pythoncoder",
     "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/Pygame/book.json",
     "mode": "run"
   },
   {
     "name": "Tkinter",
+    "group": "Feature Demos",
     "github": "https://github.com/bakerpdgit/pythoncoder",
     "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/Tkinter/book.json",
     "mode": "run"
   },
   {
     "name": "Data Science",
+    "group": "Feature Demos",
     "github": "https://github.com/bakerpdgit/pythoncoder",
     "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/DataScience/book.json",
     "mode": "run"
   },
   {
     "name": "Python p5",
+    "group": "Feature Demos",
     "github": "https://github.com/bakerpdgit/pythoncoder",
     "book": "https://raw.githubusercontent.com/bakerpdgit/pythoncoder/HEAD/P5/book.json",
     "mode": "run"
-  },
-  {
-    "name": "Fun Challenges 1",
-    "github": "https://github.com/bakerpdgit/funchallenges1"
-  },
-  {
-    "name": "Fun Challenges 2",
-    "github": "https://github.com/bakerpdgit/funchallenges2"
-  },
-  {
-    "name": "Fun Challenges 3",
-    "github": "https://github.com/bakerpdgit/funchallenges3"
-  },
-  {
-    "name": "Fun Challenges 4",
-    "github": "https://github.com/bakerpdgit/funchallenges4"
-  },
-  {
-    "name": "Fun Challenges 5",
-    "github": "https://github.com/bakerpdgit/funchallenges5"
   }
 ]
