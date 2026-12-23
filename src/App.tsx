@@ -27,7 +27,7 @@ import { buildCommentExport, buildDocstringExport, replaceExistingDocstring, get
 import { loadMainThreadPyodide, resetMainThreadPyodide, PYGAME_MAIN_THREAD_BOOTSTRAP, TURTLE_CANVAS_BOOTSTRAP, TURTLE_SVG_BOOTSTRAP, SVG_TURTLE_WORKER_SETUP, STDCTX_MAIN_THREAD_BOOTSTRAP } from './utils/mainThread'
 import { currentIsolationEnvironment, diagnoseIsolationProblem, isolationProblemMessage } from './utils/isolationStatus'
 import { MAIN_THREAD_INPUT_BOOTSTRAP, browserSupportsJspi, mainThreadInputSummary, promptWithRecentOutput, rememberRecentOutput } from './utils/mainThreadInput'
-import { fetchBookManifest, findFirstBookChallenge, findBookTargetById, getOrCreateChallengeFs, getHiddenPathsForFs, isChallengeFsName, resolveBookShareSource, collectBookChallengeIds, deleteChallengeFilesystems, isBookUrl, isBookRef, getBookFsDisplayName, BOOK_FS_PREFIX, BOOK_SRC_PREFIX } from './utils/bookLoader'
+import { fetchBookManifest, findFirstBookChallenge, findBookTargetById, getOrCreateChallengeFs, readOnlyPathsOf, getHiddenPathsForFs, isChallengeFsName, resolveBookShareSource, collectBookChallengeIds, deleteChallengeFilesystems, isBookUrl, isBookRef, getBookFsDisplayName, BOOK_FS_PREFIX, BOOK_SRC_PREFIX } from './utils/bookLoader'
 import {
   ensureDefaultFilesystem, getAllFiles, syncFilesFromPyodide, writeFile,
   isTextMime, guessMimeType, mountFilesToPyodide, readFilesFromPyodide,
@@ -386,7 +386,9 @@ export default function App() {
   // editor's text is the assembled program, and every run saves the editor's
   // text into the open file — opening stock.csv used to get the puzzle's
   // program saved over it.
-  const [parsonsFileView, setParsonsFileView] = useState<{ path: string, name: string, text: string | null } | null>(null)
+  // A file on show, read-only, over the student's program: any file in a Parsons
+  // activity, and elsewhere a file the book marks `readOnly`.
+  const [readOnlyFileView, setReadOnlyFileView] = useState<{ path: string, name: string, text: string | null } | null>(null)
   // Book edit mode: the teacher is trying a Parsons activity as a student would.
   const [parsonsPreview, setParsonsPreview] = useState(false)
   const [isTestRunning, setIsTestRunning] = useState(false)
@@ -950,7 +952,18 @@ export default function App() {
   // Gated on the parsed puzzle, not just the challenge: activeBookChallenge
   // outlives a walk back to the book contents, and the header must not keep
   // calling itself a Parsons problem once the puzzle has gone.
+  // activeBookChallenge outlives a walk back to the contents, hence the check on
+  // the activity actually open. A teacher editing the book may change anything.
+  const readOnlyPaths = useMemo(
+    () => !isBookEditMode && activeBookChallenge && bookNavState?.activeChallengeId === activeBookChallenge.id
+      ? readOnlyPathsOf(activeBookChallenge) : [],
+    [isBookEditMode, activeBookChallenge, bookNavState?.activeChallengeId])
+  const readOnlyPathsRef = useRef(readOnlyPaths)
+  readOnlyPathsRef.current = readOnlyPaths
   const isParsonsChallenge = activeBookChallenge?.typ === 'parsons' && (!isBookEditMode || parsonsPreview) && parsonsProblem !== null
+  const readOnlyFileNote = isParsonsChallenge
+    ? 'read only — the puzzle is the program here'
+    : 'read only — this activity needs the file as it is'
   const isParsonsAuthoring = isBookEditMode && activeBookChallenge?.typ === 'parsons' && !parsonsPreview
 
   // A Parsons activity carries no `tests` — its grading is the widget itself —
@@ -1945,6 +1958,10 @@ export default function App() {
   const handleSaveAsDialogSave = async (parentPath: string, filename: string) => {
     const path = parentPath === '/' ? `/${filename}` : `${parentPath}/${filename}`
     const fsId = activeFilesystemId
+    if (readOnlyPaths.includes(path)) {
+      await dialogs.alert({ title: 'Read-only file', message: `"${filename}" is used by this activity, so it cannot be replaced. Choose another name.` })
+      return
+    }
     try {
       const existing = await getEntryByPath(fsId, path)
       if (existing && path !== openFilePath && !(await dialogs.confirm({
@@ -2107,14 +2124,22 @@ export default function App() {
     if (!canSwitchCodeSource()) return
     if (entry.type !== 'file') return
     const mime = entry.mimeType ?? guessMimeType(entry.name)
-    if (isParsonsChallenge) {
+    // Shown over the program, never loaded in its place: Run and Submit use
+    // whatever the editor holds.
+    if (isParsonsChallenge || readOnlyPaths.includes(entry.path)) {
       const text = isTextMime(mime) && entry.content ? new TextDecoder().decode(entry.content) : null
-      setParsonsFileView({ path: entry.path, name: entry.name, text })
+      setReadOnlyFileView({ path: entry.path, name: entry.name, text })
       revealEditor()
       return
     }
     if (!isTextMime(mime)) {
       setCodeStatus(`Cannot open '${entry.name}' in the editor (not a text file). Use the file panel to download it.`)
+      return
+    }
+    if (readOnlyFileView && entry.path === openFilePath) {
+      // Back to the program underneath, unsaved changes and all.
+      setReadOnlyFileView(null)
+      revealEditor()
       return
     }
     if (!unsavedSettled && openFilePath && codeText !== savedCodeRef.current) {
@@ -2133,7 +2158,10 @@ export default function App() {
     if (entry.content) {
       const text = new TextDecoder().decode(entry.content)
       // Opening a file into a folded editor would look like nothing happened.
-      if (loadCodeText(text, entry.name, entry.path)) revealEditor()
+      if (loadCodeText(text, entry.name, entry.path)) {
+        setReadOnlyFileView(null)
+        revealEditor()
+      }
     }
   }
 
@@ -2196,7 +2224,9 @@ export default function App() {
     const entry = await getEntryByPath(fsId, draft.path)
     // A file that is gone was deleted on purpose; one that matches was saved
     // after all (a run, say, that the tab closed straight after).
-    if (!entry?.content || cleanCodeText(new TextDecoder().decode(entry.content)) === draft.content) {
+    // Nor is a backup of a file that has since been made read-only any use.
+    if (!entry?.content || cleanCodeText(new TextDecoder().decode(entry.content)) === draft.content
+      || readOnlyPathsRef.current.includes(draft.path)) {
       clearDraft(fsId)
       release()
       return
@@ -3319,19 +3349,25 @@ export default function App() {
 
   // A run may have rewritten the file on show (or removed it): read it again.
   useEffect(() => {
-    const view = parsonsFileView
+    const view = readOnlyFileView
     if (!view) return
     let cancelled = false
     void getEntryByPath(activeFilesystemId, view.path).then(entry => {
       if (cancelled) return
       const text = !entry?.content ? null
         : isTextMime(entry.mimeType ?? guessMimeType(entry.name)) ? new TextDecoder().decode(entry.content) : null
-      if (!entry) { setParsonsFileView(null); return }
-      if (text !== view.text) setParsonsFileView({ ...view, text })
+      if (!entry) { setReadOnlyFileView(null); return }
+      if (text !== view.text) setReadOnlyFileView({ ...view, text })
     })
     return () => { cancelled = true }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vfsReloadTrigger, activeFilesystemId])
+
+  // Stepping shows itself in the program, so a file on show gives way to it.
+  useEffect(() => {
+    if (isRunning && !isParsonsChallenge && workerRunModeRef.current !== 'run') setReadOnlyFileView(null)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isRunning])
 
   const handleParsonsShuffle = () => {
     if (!parsonsProblem) return
@@ -3344,7 +3380,7 @@ export default function App() {
     setParsonsArrangement(null)
     setParsonsFeedback(null)
     setParsonsPreview(false)
-    setParsonsFileView(null)
+    setReadOnlyFileView(null)
   }
 
   // Book edit mode: try the puzzle as a student would. The answer is saved
@@ -3456,7 +3492,8 @@ export default function App() {
       clearParsonsChallenge()
       const isParsons = challenge.typ === 'parsons' && !isBookEditMode
       if (isParsons && forceReset) clearParsonsState(rootBookUrl, challenge.id)
-      const { fsId, pyFilename, hiddenPaths } = await getOrCreateChallengeFs(bookUrl, rootBookUrl, challenge, forceReset)
+      const { fsId, pyFilename, hiddenPaths } = await getOrCreateChallengeFs(
+        bookUrl, rootBookUrl, challenge, forceReset, !isBookEditMode)
       if (loadId !== challengeLoadIdRef.current) return
       setActiveFilesystemId(fsId)
       setChallengeHiddenPaths(hiddenPaths)
@@ -4035,22 +4072,34 @@ export default function App() {
     setChallengeHiddenPaths(af.filter(a => !a.visible).map(a => '/' + flatName(a.filename)))
   }
 
+  const handleToggleFileReadOnly = (name: string) => {
+    const challenge = activeBookChallengeRef.current
+    if (!challenge) return
+    const af = [...(challenge.additionalFiles ?? [])]
+    const idx = af.findIndex(a => flatName(a.filename) === name)
+    if (idx < 0) af.push({ filename: name, visible: true, readOnly: true })
+    else if (af[idx].readOnly) { const { readOnly: _, ...rest } = af[idx]; af[idx] = rest }
+    else af[idx] = { ...af[idx], readOnly: true }
+    void applyChallengeAdditionalFiles(challenge, af)
+  }
+
   // Mirror the active challenge's working-FS files (except the starter .py) back
   // into the book source, keeping additionalFiles in sync (new files default to
-  // visible; existing visibility flags are preserved).
+  // visible; existing visibility and read-only flags are preserved).
   const syncChallengeFilesToBook = async () => {
     const challenge = activeBookChallengeRef.current
     if (!isBookEditMode || !challenge || !bookEditSession || !editManifest) return
     const pyName = challenge.py ? flatName(challenge.py) : null
     const files = await getAllFiles(activeFilesystemId)
     const existing = challenge.additionalFiles ?? []
-    const visibleMap = new Map(existing.map(a => [flatName(a.filename), a.visible]))
+    const known = new Map(existing.map(a => [flatName(a.filename), a]))
     const newAF: BookAdditionalFile[] = []
     for (const f of files) {
       const name = flatName(f.path)
       if (name === pyName) continue
       await bookEdit.writeBookFileBuffer(bookEditSession.srcFsId, name, f.content)
-      newAF.push({ filename: name, visible: visibleMap.get(name) ?? true })
+      const was = known.get(name)
+      newAF.push({ filename: name, visible: was?.visible ?? true, ...(was?.readOnly ? { readOnly: true } : {}) })
     }
     for (const a of existing) {
       const name = flatName(a.filename)
@@ -5315,7 +5364,7 @@ ${note}` : pageNote)
         appendProgramOutput('[stderr] ' + data.text)
       } else if (data.type === 'error') {
         if (data.files?.length) {
-          void syncFilesFromPyodide(capturedFsId, data.files).then(() => setVfsReloadTrigger(t => t + 1))
+          void syncFilesFromPyodide(capturedFsId, data.files, readOnlyPaths).then(() => setVfsReloadTrigger(t => t + 1))
         }
         appendProgramOutput('\n[ERROR] ' + data.error)
         setInputRequest(null); setInputValue(''); setIsRunning(false); setActiveRuntime('')
@@ -5342,7 +5391,7 @@ ${note}` : pageNote)
         }
       } else if (data.type === 'done') {
         if (data.files?.length) {
-          void syncFilesFromPyodide(capturedFsId, data.files).then(() => setVfsReloadTrigger(t => t + 1))
+          void syncFilesFromPyodide(capturedFsId, data.files, readOnlyPaths).then(() => setVfsReloadTrigger(t => t + 1))
         }
         if (data.turtleSvg) { setTurtleSvg(data.turtleSvg); showTurtleSvg(data.turtleSvg) }
         const startedMode = workerStartModeRef.current
@@ -5803,7 +5852,7 @@ ${runProgramPython('exec(code_obj, globals())')}
       if (pyodide) {
         try {
           const updatedFiles = readFilesFromPyodide(pyodide, vfsFiles.map(f => f.path), capturedCwd)
-          await syncFilesFromPyodide(capturedFsId, updatedFiles)
+          await syncFilesFromPyodide(capturedFsId, updatedFiles, readOnlyPaths)
           setVfsReloadTrigger(t => t + 1)
         } catch { /* ignore */ }
       }
@@ -5825,7 +5874,7 @@ ${runProgramPython('exec(code_obj, globals())')}
       if (pyodide) {
         try {
           const updatedFiles = readFilesFromPyodide(pyodide, vfsFiles.map(f => f.path), capturedCwd)
-          void syncFilesFromPyodide(capturedFsId, updatedFiles).then(() => setVfsReloadTrigger(t => t + 1))
+          void syncFilesFromPyodide(capturedFsId, updatedFiles, readOnlyPaths).then(() => setVfsReloadTrigger(t => t + 1))
         } catch { /* ignore */ }
       }
       const message = error instanceof Error ? error.message : String(error)
@@ -6668,6 +6717,8 @@ ${runProgramPython('exec(code_obj, globals())')}
                             challengePyName={activeBookChallenge?.py ? activeBookChallenge.py.replace(/^.*\//, '') : undefined}
                             fileVisibility={Object.fromEntries((activeBookChallenge?.additionalFiles ?? []).map(a => [a.filename.replace(/^.*\//, ''), a.visible]))}
                             onToggleFileVisibility={handleToggleFileVisibility}
+                            readOnlyPaths={isBookEditMode ? readOnlyPathsOf(activeBookChallenge) : readOnlyPaths}
+                            onToggleFileReadOnly={handleToggleFileReadOnly}
                             isChallengeMode={!!bookNavState?.activeChallengeId}
                             isBookOpen={!!bookNavState}
                             onCloseBook={handleCloseBook}
@@ -7088,24 +7139,24 @@ ${runProgramPython('exec(code_obj, globals())')}
                       disabled={isRunning}
                       activeLine={isRunning ? currentLine : -1}
                     />
-                    {parsonsFileView && (
-                      <div className="absolute inset-0 z-10 flex flex-col bg-slate-950" role="region" aria-label={`File ${parsonsFileView.name}`}>
-                        <div className="flex items-center gap-2 px-3 py-1.5 border-b border-slate-700 text-[11px] text-slate-400">
-                          <button type="button" onClick={() => setParsonsFileView(null)}
-                            className="flex flex-shrink-0 items-center gap-1 whitespace-nowrap rounded border border-slate-600 px-2 py-0.5 text-slate-200 hover:border-slate-400">
-                            <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
-                            </svg>
-                            Back to the puzzle
-                          </button>
-                          <span className="font-mono text-slate-200 truncate">{parsonsFileView.name}</span>
-                          <span className="truncate">read only — the puzzle is the program here</span>
-                        </div>
-                        <pre className="flex-1 overflow-auto p-3 font-mono text-slate-200 whitespace-pre" style={{ fontSize: editorFontSize }}>
-                          {parsonsFileView.text ?? 'This file is not text, so it cannot be shown here. Use the file panel to download it.'}
-                        </pre>
-                      </div>
-                    )}
+                  </div>
+                )}
+                {readOnlyFileView && (
+                  <div className="absolute inset-0 z-30 flex flex-col bg-slate-950" role="region" aria-label={`File ${readOnlyFileView.name}`}>
+                    <div className="flex items-center gap-2 px-3 py-1.5 border-b border-slate-700 text-[11px] text-slate-400">
+                      <button type="button" onClick={() => setReadOnlyFileView(null)}
+                        className="flex flex-shrink-0 items-center gap-1 whitespace-nowrap rounded border border-slate-600 px-2 py-0.5 text-slate-200 hover:border-slate-400">
+                        <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                        {isParsonsChallenge ? 'Back to the puzzle' : 'Back to your program'}
+                      </button>
+                      <span className="font-mono text-slate-200 truncate">{readOnlyFileView.name}</span>
+                      <span className="truncate" title={readOnlyFileNote}>{readOnlyFileNote}</span>
+                    </div>
+                    <pre className="flex-1 overflow-auto p-3 font-mono text-slate-200 whitespace-pre" style={{ fontSize: editorFontSize }}>
+                      {readOnlyFileView.text ?? 'This file is not text, so it cannot be shown here. Use the file panel to download it.'}
+                    </pre>
                   </div>
                 )}
                 {openFilePath === null && !isParsonsChallenge && (

@@ -310,6 +310,11 @@ export interface BookAdditionalFile {
   /** The path the exercise sees, inside its own challenge filesystem. */
   filename: string
   visible: boolean
+  /**
+   * Students can look at it but not change it: the activity depends on what it
+   * holds. A run's changes to it are not kept either.
+   */
+  readOnly?: boolean
 }
 
 export interface BookTestOutputReq {

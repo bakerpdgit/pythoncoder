@@ -398,8 +398,10 @@ export async function getAllFiles(fsId: string): Promise<VFSFile[]> {
     .map(e => ({ path: e.path, content: e.content!, mimeType: e.mimeType ?? 'text/plain' }))
 }
 
-export async function syncFilesFromPyodide(fsId: string, updatedFiles: VFSFile[]): Promise<void> {
+/** `readOnlyPaths`: an activity's read-only files, which a run must leave as they were. */
+export async function syncFilesFromPyodide(fsId: string, updatedFiles: VFSFile[], readOnlyPaths: string[] = []): Promise<void> {
   for (const file of updatedFiles) {
+    if (readOnlyPaths.includes(file.path)) continue
     // A blank or catch-all type means "no opinion" — writeFile then keeps the
     // type the entry already had rather than downgrading a .wav to text.
     const mimeType = file.mimeType && file.mimeType !== 'application/octet-stream'

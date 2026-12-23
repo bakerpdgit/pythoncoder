@@ -918,6 +918,27 @@ https, isolated but no SharedArrayBuffer, a WebKit tab with no service worker
   filesystem at its declared name (`/fp_utils.py`), because the exercise does a
   plain `import fp_utils`.
 
+### Read-only data files
+
+- `"readOnly": true` on an `additionalFiles` entry marks a file the activity
+  depends on. A student who edited one (a CSV a test reads) was marked wrong
+  for a correct program. It is opt-in, so a book can still hand out a file to edit.
+- `readOnlyPathsOf` (`utils/bookLoader.ts`) lists them; `readOnlyPaths` in
+  `App.tsx` is empty in book edit mode and once the activity is left.
+- Clicking one shows it over the editor (`readOnlyFileView`, the view a Parsons
+  puzzle uses for every file) with *Back to your program*. It is never loaded
+  into the editor, so `openFilePath`, Run and Submit stay with the program.
+  Debug and Trace close it, because they show themselves in the code.
+- It has a padlock in the file browser, and rename, delete, upload over it and
+  Save as over it are refused. Copy to… and download still work.
+- **A run's changes to it are not kept** (`syncFilesFromPyodide`): opening the
+  file with `"w"` by mistake must not break the exercise either. So never mark a
+  file that the program is meant to change.
+- Re-entering an activity fetches its read-only files again, which repairs a
+  copy changed before the file was marked. Offline, the copy stays.
+- In book edit mode a padlock beside the eye switches it on and off.
+- Tests: `bookLoader.test.ts`, `e2e/readonly.spec.ts`.
+
 ### Files in subfolders get real folders
 
 - The file browser lists a folder's children by `parentPath`, starting from

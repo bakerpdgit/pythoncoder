@@ -15,8 +15,30 @@ vi.mock('./virtualFS', () => ({
 
 import {
   bookFileBaseUrls, collectBookChallengeIds, collectBookProgressIds, deleteChallengeFilesystems,
-  findBookTargetById, findFirstBookChallenge, foldersHoldingOnlyHidden, isChallengeFsName,
+  findBookTargetById, findFirstBookChallenge, foldersHoldingOnlyHidden, isChallengeFsName, isReadOnlyEntry, readOnlyPathsOf,
 } from './bookLoader'
+
+describe('read-only files', () => {
+  const locked = readOnlyPathsOf({
+    id: 'a', name: 'A', additionalFiles: [
+      { filename: '../stock.csv', visible: true, readOnly: true },
+      { filename: 'data/rain.csv', visible: true, readOnly: true },
+      { filename: 'notes.txt', visible: true },
+    ],
+  })
+
+  it('are named by where the activity sees them', () => {
+    expect(locked).toEqual(['/stock.csv', '/data/rain.csv'])
+    expect(readOnlyPathsOf(null)).toEqual([])
+  })
+
+  it('lock the folder holding them too, but nothing beside it', () => {
+    expect(isReadOnlyEntry('/stock.csv', locked)).toBe(true)
+    expect(isReadOnlyEntry('/data', locked)).toBe(true)
+    expect(isReadOnlyEntry('/dat', locked)).toBe(false)
+    expect(isReadOnlyEntry('/notes.txt', locked)).toBe(false)
+  })
+})
 
 describe('findFirstBookChallenge', () => {
   it('returns the first direct example', async () => {

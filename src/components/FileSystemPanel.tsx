@@ -9,7 +9,7 @@ import {
   EMPTY_SELECTION, clickSelection, nudgeInside, pruneSelection, selectionFiles, type FileSelection,
 } from '../utils/fileSelection'
 import { zipFileMap } from '../utils/sharedResource'
-import { BOOK_FS_PREFIX, BOOK_SRC_PREFIX, getBookFsDisplayName } from '../utils/bookLoader'
+import { BOOK_FS_PREFIX, BOOK_SRC_PREFIX, getBookFsDisplayName, isReadOnlyEntry } from '../utils/bookLoader'
 import { isHtmlFile } from '../utils/htmlPreview'
 import { filesystemLabel } from '../utils/filesystemNames'
 import { ConfirmDialog } from './dialogs/ConfirmDialog'
@@ -75,6 +75,9 @@ interface Props {
   challengePyName?: string
   fileVisibility?: Record<string, boolean>
   onToggleFileVisibility?: (name: string) => void
+  /** Files the activity depends on: shown with a padlock, never changed (edit mode can). */
+  readOnlyPaths?: string[]
+  onToggleFileReadOnly?: (name: string) => void
 }
 
 interface ContextMenu {
@@ -106,7 +109,7 @@ export function FileSystemPanel({
   isLocalFolderConnected, onLocalFolderSync, onReloadFolder, onDisconnectFolder, onCloseFolder,
   diskDeleteWarnDismissed, onDismissDiskDeleteWarn,
   reloadTrigger,
-  editMode, challengePyName, fileVisibility, onToggleFileVisibility,
+  editMode, challengePyName, fileVisibility, onToggleFileVisibility, readOnlyPaths = [], onToggleFileReadOnly,
 }: Props) {
   const [filesystems, setFilesystems] = useState<VFSFilesystem[]>([])
   const [currentFsEntry, setCurrentFsEntry] = useState<VFSFilesystem | null>(null)
@@ -277,14 +280,21 @@ export function FileSystemPanel({
     setContextMenu({ x: e.clientX, y: e.clientY, entry })
   }
 
+  const isLocked = (entry: VFSEntry) => !editMode && isReadOnlyEntry(entry.path, readOnlyPaths)
+
   const isProtected = (entry: VFSEntry) =>
-    activeFilesystemId === 'default' && entry.path === '/main.py'
+    (activeFilesystemId === 'default' && entry.path === '/main.py') || isLocked(entry)
+
+  /** Why a protected entry may not be renamed or deleted. */
+  const protectedReason = (entry: VFSEntry, action: 'renamed' | 'deleted') => isLocked(entry)
+    ? `${entry.name} is used by this activity, so it cannot be ${action}.`
+    : `main.py cannot be ${action} ${action === 'renamed' ? 'in' : 'from'} the default filesystem.`
 
   const canPreviewHtml = (entry: VFSEntry) =>
     entry.type === 'file' && isHtmlFile(entry.name, entry.mimeType ?? guessMimeType(entry.name))
 
   const startRename = (entry: VFSEntry) => {
-    if (isProtected(entry)) { onError('main.py cannot be renamed in the default filesystem.'); setContextMenu(null); return }
+    if (isProtected(entry)) { onError(protectedReason(entry, 'renamed')); setContextMenu(null); return }
     setRenameId(entry.id); setRenameValue(entry.name); setContextMenu(null)
   }
 
@@ -300,7 +310,7 @@ export function FileSystemPanel({
 
   const handleDelete = (entry: VFSEntry) => {
     setContextMenu(null)
-    if (isProtected(entry)) { onError('main.py cannot be deleted from the default filesystem.'); return }
+    if (isProtected(entry)) { onError(protectedReason(entry, 'deleted')); return }
     if (entry.path === openFilePath) { onError('Cannot delete the currently open file.'); return }
     const warnDisk = !!isLocalFolderConnected && !diskDeleteWarnDismissed
     setConfirmConfig({
@@ -326,14 +336,15 @@ export function FileSystemPanel({
     const kept = list.filter(e => isProtected(e) || e.path === openFilePath)
     const doomed = list.filter(e => !kept.includes(e))
     if (doomed.length === 0) {
-      onError(kept.some(isProtected) ? 'main.py cannot be deleted from the default filesystem.' : 'Cannot delete the currently open file.')
+      const guarded = kept.find(isProtected)
+      onError(guarded ? protectedReason(guarded, 'deleted') : 'Cannot delete the currently open file.')
       return
     }
     const warnDisk = !!isLocalFolderConnected && !diskDeleteWarnDismissed
     const shown = doomed.slice(0, 8).map(e => `  • ${e.name}${e.type === 'folder' ? '/ (and all its contents)' : ''}`)
     if (doomed.length > 8) shown.push(`  • …and ${doomed.length - 8} more`)
     const why = [
-      ...kept.filter(isProtected).map(e => `${e.name} always stays in Default`),
+      ...kept.filter(isProtected).map(e => isLocked(e) ? `${e.name} is used by this activity` : `${e.name} always stays in Default`),
       ...kept.filter(e => e.path === openFilePath).map(e => `${e.name} is open in the editor`),
     ]
     const keptNote = why.length ? `\n\nKept: ${why.join('; ')}.` : ''
@@ -411,6 +422,11 @@ export function FileSystemPanel({
     if (!pendingUpload) return
     try {
       const path = parentPath === '/' ? `/${filename}` : `${parentPath}/${filename}`
+      if (!editMode && readOnlyPaths.includes(path)) {
+        setPendingUpload(null); setShowSaveDialog(false)
+        onError(`${filename} is used by this activity, so it cannot be replaced.`)
+        return
+      }
       const existing = await getEntryByPath(activeFilesystemId, path)
       // A new file is typed by the name the student gave it, not the default's .py.
       const mimeType = pendingUpload.isNewFile ? guessMimeType(filename) : pendingUpload.mimeType
@@ -842,6 +858,29 @@ export function FileSystemPanel({
                     {entry.type === 'file' && entry.size !== undefined && (
                       <span className="text-slate-600 text-[9px] flex-shrink-0">{formatSize(entry.size)}</span>
                     )}
+                    {!editMode && entry.type === 'file' && isLocked(entry) && (
+                      <span role="img" aria-label="Read only" title="Read only: this activity needs the file as it is"
+                        className="text-slate-500 flex-shrink-0">
+                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                      </span>
+                    )}
+                    {editMode && entry.type === 'file' && entry.name !== challengePyName && (() => {
+                      const locked = isReadOnlyEntry(entry.path, readOnlyPaths)
+                      return (
+                        <button type="button" aria-pressed={locked}
+                          onClick={e => { e.stopPropagation(); onToggleFileReadOnly?.(entry.name) }}
+                          title={locked ? 'Students cannot change this file — click to let them' : 'Students can change this file — click to make it read only'}
+                          className={`flex-shrink-0 transition-colors ${locked ? 'text-emerald-400 hover:text-emerald-300' : 'text-slate-500 hover:text-slate-300'}`}>
+                          <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={locked
+                              ? 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z'
+                              : 'M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z'} />
+                          </svg>
+                        </button>
+                      )
+                    })()}
                     {editMode && entry.type === 'file' && entry.name !== challengePyName && (() => {
                       const visible = fileVisibility?.[entry.name] ?? true
                       return (
@@ -1050,7 +1089,7 @@ function ToolbarBtn({ title, onClick, children }: { title: string; onClick: () =
 
 function CtxItem({ label, onClick, danger, disabled }: { label: string; onClick: () => void; danger?: boolean; disabled?: boolean }) {
   return (
-    <button onClick={disabled ? undefined : onClick}
+    <button aria-disabled={disabled || undefined} onClick={disabled ? undefined : onClick}
       className={`w-full text-left px-3 py-1.5 transition-colors ${disabled ? 'text-slate-600 cursor-default' : danger ? 'text-red-400 hover:bg-red-900/30' : 'text-slate-300 hover:bg-slate-700'}`}>
       {label}
     </button>

@@ -402,6 +402,18 @@ function parsonsHiddenPaths(challenge: BookChallenge): string[] {
     : []
 }
 
+/** Where the files marked `readOnly` in the manifest sit in the challenge filesystem. */
+export function readOnlyPathsOf(challenge: BookChallenge | null | undefined): string[] {
+  return (challenge?.additionalFiles ?? [])
+    .filter(file => file.readOnly)
+    .map(file => `/${challengeFilePath(file.filename)}`)
+}
+
+/** Whether an entry is read-only, or is a folder with a read-only file inside it. */
+export function isReadOnlyEntry(path: string, readOnlyPaths: string[]): boolean {
+  return readOnlyPaths.some(locked => locked === path || locked.startsWith(`${path}/`))
+}
+
 /**
  * Folders that hold only hidden files, and so should be hidden with them.
  *
@@ -425,7 +437,9 @@ export async function getOrCreateChallengeFs(
   bookUrl: string,
   rootBookUrl: string,
   challenge: BookChallenge,
-  forceReset = false
+  forceReset = false,
+  /** Off while the book is being edited: there the copy here may be the newer one. */
+  restoreReadOnly = true,
 ): Promise<{ fsId: string; pyFilename: string | null; hiddenPaths: string[] }> {
   const fsName = getChallengeFsName(challenge.id, challenge.name)
   const fsList = await listFilesystems()
@@ -434,6 +448,13 @@ export async function getOrCreateChallengeFs(
     const existing = findExistingChallengeFs(fsList, challenge.id)
     if (existing) {
       if (await challengeFsIsComplete(existing.id, challenge)) {
+        // A copy changed before the file was made read-only would otherwise
+        // be stuck wrong. If the book cannot be reached, the copy stays.
+        if (restoreReadOnly) {
+          const sources = bookFileBaseUrls(bookUrl, rootBookUrl)
+          await Promise.all(readOnlyPathsOf(challenge).map(path =>
+            fetchFileIntoFs(existing.id, sources, path.slice(1), guessMimeType(path))))
+        }
         return {
           fsId: existing.id,
           pyFilename: challenge.py ? challengeFilePath(challenge.py) : null,
