@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -107,12 +107,25 @@ def fake_input_for(feed, out):
 print(json.dumps([[run(p, i, n) for n, i in enumerate(job["inputs"])] for p in job["programs"]]))
 `
 
-function runPrograms(programs: string[], inputs: string[][], files: Record<string, string>): string[][] {
-  const result = spawnSync('python', ['-I', '-c', HARNESS], {
-    input: JSON.stringify({ programs, inputs, files, turtle: FAKE_TURTLE }), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
+// Not spawnSync: hundreds of those in a row never let this worker's event loop
+// turn, so vitest's replies to it go unread, and after 60 seconds it reports
+// 'Timeout calling "onTaskUpdate"' although every test passed.
+function runPrograms(programs: string[], inputs: string[][], files: Record<string, string>): Promise<string[][]> {
+  return new Promise((done, fail) => {
+    const python = spawn('python', ['-I', '-c', HARNESS])
+    let stdout = ''
+    let stderr = ''
+    python.stdout.setEncoding('utf8').on('data', (text: string) => { stdout += text })
+    python.stderr.setEncoding('utf8').on('data', (text: string) => { stderr += text })
+    python.on('error', fail)
+    // Python dying before it has read its job is reported by its exit code.
+    python.stdin.on('error', () => {})
+    python.on('close', status => {
+      if (status !== 0) fail(new Error(stderr || `python ended with ${status}`))
+      else done(JSON.parse(stdout) as string[][])
+    })
+    python.stdin.end(JSON.stringify({ programs, inputs, files, turtle: FAKE_TURTLE }))
   })
-  if (result.status !== 0) throw new Error(result.stderr)
-  return JSON.parse(result.stdout) as string[][]
 }
 
 interface Variant { what: string; arrangement: ParsonsArrangement }
@@ -223,8 +236,8 @@ describe.each(BOOKS)('%s', bookName => {
     }
   })
 
-  it.skipIf(!pythonAvailable).each(puzzles.map(p => [p.name, p] as const))(
-    '%s: the answer runs, and is the only answer', (_name, p) => {
+  it.skipIf(!pythonAvailable).concurrent.each(puzzles.map(p => [p.name, p] as const))(
+    '%s: the answer runs, and is the only answer', async (_name, p) => {
       const check = checks[p.id]
       const source = readFileSync(resolve(p.dir, p.challenge.py!), 'utf8')
       const problem = parseParsonsSource(source, { indent: p.challenge.parsons?.indent })
@@ -232,7 +245,7 @@ describe.each(BOOKS)('%s', bookName => {
       // An arrangement the grader accepts anyway (a lone line indented deeper
       // still has the same structure) is not a second answer.
       const variants = nearMisses(problem).filter(v => !gradeParsons(problem, v.arrangement).success)
-      const [expected, ...results] = runPrograms([answer, ...variants.map(v => assembleCode(problem, v.arrangement).code)],
+      const [expected, ...results] = await runPrograms([answer, ...variants.map(v => assembleCode(problem, v.arrangement).code)],
         check.inputs, Object.fromEntries((check.files ?? []).map(name => [name, readFileSync(resolve(p.dir, name), 'utf8')])))
       for (const r of expected) expect(r.startsWith('OK ') && !r.endsWith('LEFTOVER'), r).toBe(true)
       const same = variants.filter((_v, i) => results[i].every((r, k) => r === expected[k])).map(v => v.what)

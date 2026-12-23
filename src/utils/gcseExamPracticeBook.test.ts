@@ -30,7 +30,8 @@ for (const child of root.children) {
     tasks.push({ name: `${section.name} › ${challenge.name}`, dir: dirname(resolve(BOOK_DIR, link)), challenge })
   }
 }
-const read = (dir: string, name: string) => readFileSync(resolve(dir, name), 'utf8')
+// A Windows checkout may hold the book with \r\n; what is deployed has \n.
+const read = (dir: string, name: string) => readFileSync(resolve(dir, name), 'utf8').replace(/\r\n/g, '\n')
 const solutionOf = (task: Task) => read(task.dir, task.challenge.sol!.file)
 const starterOf = (task: Task) => read(task.dir, task.challenge.py!)
 
@@ -40,7 +41,10 @@ const starterOf = (task: Task) => read(task.dir, task.challenge.py!)
 // was printed; each file a requirement names is read afterwards; and a turtle
 // program runs on Coder's own tkinter, headless, its drawing written as the
 // canonical SVG — the solution's too, for a 't' requirement. A program that
-// runs past 200,000 lines is stopped, as a student's endless loop would be.
+// runs past 200,000 lines of its own is stopped, as a student's endless loop
+// would be. Lines inside turtle.py, tkinter and whatever they import are not
+// counted: three small squares take about 200,000 of those, and how many
+// depends on the platform, so counting them cut finished drawings short.
 const HARNESS = String.raw`
 import io, json, os, shutil, sys, tempfile, traceback
 job = json.load(sys.stdin)
@@ -75,6 +79,8 @@ def run(code, inputs):
         out.write(str(prompt))
         return queue.pop(0) if queue else ""
     def tracer(frame, event, arg):
+        if frame.f_code.co_filename != "<student>":
+            return None
         if event == "line":
             count[0] += 1
             if count[0] > 200000:
@@ -112,14 +118,16 @@ for case in job["cases"]:
         # Read as text, so Windows's \r\n reads as the \n Pyodide writes.
         contents[name] = open(path).read() if os.path.exists(path) else None
     solution_svgs = {}
+    solution_errors = []
     for name in case["turtle"]:
         with open(os.path.join(work, name)) as f:
-            run(f.read(), case["inputs"])
+            solution_errors.append(run(f.read(), case["inputs"])[1])
         solution_svgs[name] = drawing()
     os.chdir(home)
     shutil.rmtree(work, ignore_errors=True)
     results.append({"output": output, "error": error, "statementResults": {}, "fileContents": contents,
-                    "turtleSvg": svg, "solutionTurtleSvgs": solution_svgs})
+                    "turtleSvg": svg, "solutionTurtleSvgs": solution_svgs,
+                    "solutionErrors": [e for e in solution_errors if e]})
 print(json.dumps(results))
 `
 
@@ -131,12 +139,15 @@ interface Case {
   turtle: string[]
 }
 
-function runCases(cases: Case[]): TesterRunOutput[] {
+/** A run, with the errors of any turtle solutions drawn for comparison. */
+type Run = TesterRunOutput & { solutionErrors: string[] }
+
+function runCases(cases: Case[]): Run[] {
   const result = spawnSync('python', ['-I', '-c', HARNESS], {
     input: JSON.stringify({ src: PYTHON_SRC, cases }), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
   })
   if (result.status !== 0) throw new Error(result.stderr)
-  return JSON.parse(result.stdout) as TesterRunOutput[]
+  return JSON.parse(result.stdout) as Run[]
 }
 
 function caseFor(task: Task, code: string, test: BookTestCase): Case {
@@ -208,7 +219,7 @@ describe.skipIf(!pythonAvailable)('the GCSE Exam Practice book under native Pyth
   const runs = pythonAvailable ? runCases([...solutionCases, ...starterCases, ...exampleCases, startCase]) : []
 
   /** The runs, split back into one list per task. */
-  function perTask(offset: number): TesterRunOutput[][] {
+  function perTask(offset: number): Run[][] {
     let at = offset
     return tasks.map(task => {
       const mine = runs.slice(at, at + task.challenge.tests!.length)
@@ -220,6 +231,11 @@ describe.skipIf(!pythonAvailable)('the GCSE Exam Practice book under native Pyth
   it('passes every task with its solution', () => {
     perTask(0).forEach((taskRuns, i) => {
       const task = tasks[i]
+      // Two drawings cut short at the same place would still match.
+      for (const run of taskRuns) {
+        expect(run.error, task.name).toBeNull()
+        expect(run.solutionErrors, task.name).toEqual([])
+      }
       const result = evaluateAll(task.challenge.tests!, taskRuns, solutionOf(task))
       const failed = result.results.flatMap(r => r.reqResults.filter(rr => !rr.passed).map(rr => `${rr.typ} ${rr.pattern}`))
       const said = taskRuns.map(r => r.error ?? r.output).join('\n---\n')
